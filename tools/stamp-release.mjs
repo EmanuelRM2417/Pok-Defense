@@ -1,0 +1,18 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const sha=process.env.GITHUB_SHA||process.argv[2];
+if(!/^[a-f0-9]{40}$/.test(sha||''))throw Error('SHA de publicación inválido');
+const dir=path.join('dist','releases',sha);
+await fs.mkdir(dir,{recursive:true});
+for(const file of ['app.mjs','engine.mjs','graphics.mjs','audio.mjs','megas.mjs','style.css','balance.json'])await fs.copyFile(path.join('dist',file),path.join(dir,file));
+const indexPath=path.join('dist','index.html');
+let html=await fs.readFile(indexPath,'utf8');
+html=html.replace('href="style.css"','href="releases/'+sha+'/style.css"').replace('src="app.mjs"','src="releases/'+sha+'/app.mjs"').replace('· DESARROLLO','· VERSIÓN '+sha.slice(0,8));
+if(!html.includes('releases/'+sha+'/app.mjs')||!html.includes('VERSIÓN '+sha.slice(0,8)))throw Error('No se pudo versionar la portada');
+await fs.writeFile(indexPath,html);
+const cfg=JSON.parse(await fs.readFile(path.join(dir,'balance.json'),'utf8'));
+if(cfg.settings.maxTeam!==10)throw Error('La versión no contiene equipos de diez');
+const app=await fs.readFile(path.join(dir,'app.mjs'),'utf8');
+if(!app.includes('screen==="megas"')||!app.includes('game.advanceWave()'))throw Error('Faltan funciones de la actualización');
+await fs.writeFile('dist/version.json',JSON.stringify({sha,version:sha.slice(0,8),maxTeam:cfg.settings.maxTeam,megaCatalog:true,reinforcements:true},null,2)+'\n');
+console.log('Publicación versionada: '+sha);

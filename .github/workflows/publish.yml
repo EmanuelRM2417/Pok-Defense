@@ -1,6 +1,10 @@
 name: Publicar juego
 on:
   workflow_dispatch:
+  # An explicit release-request commit can initiate a single requested publication.
+  push:
+    branches: [main]
+    paths: ['release-request.json']
 permissions:
   contents: read
   pages: write
@@ -24,6 +28,8 @@ jobs:
         run: node tools/import-catalog.mjs
       - name: Verificar distribución
         run: BALANCE_PATH=dist/balance.json node tests/engine.test.mjs
+      - name: Versionar archivos de la publicación
+        run: node tools/stamp-release.mjs
       - name: Preparar dependencias de Chromium
         shell: bash
         run: |
@@ -45,3 +51,7 @@ jobs:
           path: dist
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verificar versión real en GitHub Pages
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: node tools/verify-release.mjs

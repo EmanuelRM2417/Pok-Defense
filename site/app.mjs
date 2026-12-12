@@ -2,7 +2,7 @@ import {megaOptions as forms, familyMegas, chosenMega, normalizeTeam} from "./me
 import {sound,audioState,toggleAudio,musicMode} from "./audio.mjs";
 import {art} from './graphics.mjs';
 import {Game,distance} from './engine.mjs';
-const res=await fetch('./balance.json');if(!res.ok)throw Error('No se pudo cargar balance');const cfg=await res.json();
+const res=await fetch(new URL('./balance.json',import.meta.url));if(!res.ok)throw Error('No se pudo cargar balance');const cfg=await res.json();
 (function browser(){
 const app=document.getElementById("app"),top=document.getElementById("top");
 let save;try{save=JSON.parse(localStorage.getItem("pd-save-v1"))}catch{}
