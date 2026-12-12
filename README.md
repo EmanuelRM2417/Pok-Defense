@@ -21,3 +21,5 @@ Navegación por pantallas, Pokédex con ficha y afinidades, campaña secuencial 
 
 ## Control de combate
 Pantalla de combate a viewport completo, rueda para zoom, navegación por casillas con mouse o WASD/flechas y Enter, teclas configurables, diálogos internos y academia interactiva de once pasos. Megas de 10 segundos, con multiplicadores explosivos configurados en datos. No se modifica el equipo ni las fichas de la cuenta al entrenar.
+
+Megas: duración exacta de 10 segundos de combate, +50% PS, daño, alcance y frecuencia de ataque, −25% daño recibido. Efecto visual al entrar y al salir, sprite de la forma, aura y contador. No infligen daño adicional por transformación. La lección de mega espera el retorno a la forma normal.

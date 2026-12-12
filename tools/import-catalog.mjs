@@ -53,7 +53,7 @@ function buildCatalog(curated,tables,overrides={}){
  for(const d of Object.values(all)){if(d.megas?.length){if(d.mega){const existing=d.megas.findIndex(m=>m.spriteDex===d.mega.spriteDex);if(existing>=0)d.megas[existing]=d.mega;else d.megas.push(d.mega)}d.mega=d.megas[0]}else if(d.mega)d.megas=[d.mega]}
  for(const id of ["farfetchd","luvdisc","pyukumuku","unown","chatot","stunfisk","dedenne","pincurchin","squawkabilly"]){if(all[id]){delete all[id].next;delete all[id].evo}}
  if(all.hydreigon)all.hydreigon.supers=[...new Set(['dracometeor',...all.hydreigon.supers])];
- for(const d of Object.values(all)){if(d.mega)d.mega=({...d.mega,duration:10,damage:Math.max(2.5,d.mega.damage||1),hp:Math.max(1.5,d.mega.hp||1),interval:.55,range:1.15,burst:1.8,burstRadius:2.5});if(d.megas)d.megas=d.megas.map(m=>({...m,duration:10,damage:Math.max(2.5,m.damage||1),hp:Math.max(1.5,m.hp||1),interval:.55,range:1.15,burst:1.8,burstRadius:2.5}));}c.mons=all;c.regions=regions;c.pool=[...new Set([...Object.values(regions).flat(),...Object.values(all).filter(d=>d.stage===0||d.staticForm||d.legend&&!d.next).map(d=>d.id),...curated.pool])].filter(id=>all[id]);
+ const megaRule=m=>{const {burst,burstRadius,...rest}=m;return {...rest,duration:10,damage:1.5,hp:1.5,interval:2/3,range:1.5,received:.75}};for(const d of Object.values(all)){if(d.mega)d.mega=megaRule(d.mega);if(d.megas)d.megas=d.megas.map(megaRule);}c.mons=all;c.regions=regions;c.pool=[...new Set([...Object.values(regions).flat(),...Object.values(all).filter(d=>d.stage===0||d.staticForm||d.legend&&!d.next).map(d=>d.id),...curated.pool])].filter(id=>all[id]);
  // Advanced forms are available by evolving; the catalogue includes all species.
  c.dexCount=speciesById.size;
  c.enemies={...c.enemies};
