@@ -146,18 +146,56 @@
         "fire"
       ],
       "mega": {
-        "name": "Mega Charizard Y",
+        "name": "Mega Charizard X",
         "charge": 120,
         "duration": 10,
         "damage": 1.5,
         "hp": 1.5,
-        "spriteDex": 10035,
-        "pmdForm": "0002",
+        "spriteDex": 10034,
+        "pmdForm": "0001",
         "interval": 0.6666666666666666,
         "range": 1.5,
-        "received": 0.75
+        "received": 0.75,
+        "types": [
+          "fuego",
+          "dragon"
+        ]
       },
-      "dex": 6
+      "dex": 6,
+      "megas": [
+        {
+          "name": "Mega Charizard X",
+          "charge": 120,
+          "duration": 10,
+          "damage": 1.5,
+          "hp": 1.5,
+          "spriteDex": 10034,
+          "pmdForm": "0001",
+          "interval": 0.6666666666666666,
+          "range": 1.5,
+          "received": 0.75,
+          "types": [
+            "fuego",
+            "dragon"
+          ]
+        },
+        {
+          "name": "Mega Charizard Y",
+          "charge": 120,
+          "duration": 10,
+          "damage": 1.5,
+          "hp": 1.5,
+          "spriteDex": 10035,
+          "pmdForm": "0002",
+          "interval": 0.6666666666666666,
+          "range": 1.5,
+          "received": 0.75,
+          "types": [
+            "fuego",
+            "volador"
+          ]
+        }
+      ]
     },
     "squirtle": {
       "id": "squirtle",
@@ -2972,9 +3010,9 @@
     "cosmog"
   ],
   "settings": {
-    "waveSeconds": 38,
+    "waveSeconds": 15,
     "storyWaves": 10,
-    "maxTeam": 6,
+    "maxTeam": 10,
     "cityHP": 1200,
     "respawn": 12,
     "moveCooldown": 2,
