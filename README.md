@@ -15,3 +15,6 @@ Actions → Balancear → Run workflow. Requiere acceso de escritura de GitHub, 
 
 ## Estado real
 Los ejemplos de Kanto, Alola, Eevee, Grimer, Mimikyu, Cosmog y sus evoluciones tienen reglas explícitas. Las demás familias se generan con plantillas. Campaña de diez oleadas, infinito con expansión limitada, tres entrenadores, ocho Balls, misiones y gacha, guardado local. Faltan diseño manual por especie, todas las animaciones de formas/ataques únicos, cámara y expansión verdaderamente ilimitadas, validación de balance integral, pruebas de navegador y editor privado completo. No afirmar que se terminó la totalidad del juego sin estas comprobaciones.
+
+## Interfaz y combate
+Navegación por pantallas, Pokédex con ficha y afinidades, campaña secuencial de 71 encuentros, 39 Balls. Supers de activación directa, prioridades independientes, tarjetas de evolución ramificada y mapa ampliado con zoom. Los nuevos valores son experimentales; los sprites especiales dependen de las fuentes externas. La importación genera mecánicas para las especies no diseñadas individualmente.

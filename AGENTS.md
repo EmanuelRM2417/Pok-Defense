@@ -7,3 +7,5 @@ Ejemplos: Bulbasaur control; Charmander explosivo; Squirtle daño único. Rowlet
 Propuestas reversibles de alfa: seis integrantes, una copia de cada especie, sin coste de despliegue, KO de 12s, primera región Kanto/Alola, límites de cinco ciudades y 105 enemigos simultáneos, sin STAB extra confirmado. Valores y límites experimentales en balance.json; no presentarlos como definitivos.
 
 Continuidad: preservar archivos de datos y migraciones, no publicar automáticamente, ejecutar pruebas y reportar resultados; ampliar motor y catálogo por familias completas. No tocar Universal Duels ni otros repositorios.
+
+Superataques sin selección manual de casilla. Prioridades independientes: primero, último, más PS, menos PS, solitario, grupo más grande. Los básicos especiales de Decidueye y Popplio conservan su prioridad de origen hasta que el usuario seleccione otra. Pokédex independiente, campaña secuencial y tarjetas de evolución ramificada. No declarar publicación comercial lista sin validar balance, jugabilidad, sprites y derechos.
