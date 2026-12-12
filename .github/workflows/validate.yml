@@ -1,0 +1,20 @@
+name: Validar cambios (sin publicar)
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check site/app.mjs && node --check site/audio.mjs && node --check site/megas.mjs && node tests/engine.test.mjs
+      - run: node tools/import-catalog.mjs
+      - run: BALANCE_PATH=dist/balance.json node tests/engine.test.mjs
+      - run: npm install --no-save playwright@1.51.1 && npx playwright install --with-deps chromium
+      - run: node tests/browser.test.mjs
