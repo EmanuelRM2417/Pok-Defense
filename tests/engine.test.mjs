@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {Game,affinity,chooseTarget} from '../site/engine.mjs';
 import {chosenMega} from '../site/megas.mjs';
+import {prepareProgression} from '../site/progression.mjs';
 const c=JSON.parse(fs.readFileSync(process.env.BALANCE_PATH||new URL('../site/balance.json',import.meta.url)));
 assert.equal(affinity(c,'electrico',['agua','volador']),4);
 assert.equal(affinity(c,'electrico',['tierra','dragon']),.25);
@@ -26,3 +27,5 @@ assert(reinforce.storyWaves>=10);for(const [trainer,width] of [["brock",17],["fa
 assert.equal(reinforce.place(4,4.5,1),false);assert.equal(reinforce.place(4,NaN,1),false);assert(reinforce.waveTotal>0);const savedStatus=reinforce.status;reinforce.status="victory";assert.equal(reinforce.place(4,8,1),false);assert.equal(reinforce.move(null,0,0),false);reinforce.status=savedStatus;console.log("Validación de coordenadas y fin de partida superada");
 
 assert(c.mons.bulbasaur.evo>=75);assert(c.mons.ivysaur.evo>=120);assert(c.mons.eevee.evo>=100);assert(c.mons.charizard.attack==="fireZone");assert(c.mons.blastoise.damage===165||c.mons.blastoise.damage>0);const fxg=new Game(c,[{id:"bulbasaur",ball:"poke",super:"root"}],"tutorial","brock");fxg.place(0,4,1);fxg.start();fxg.spawn({id:"rattata",route:0});fxg.enemies[0].hp=0;fxg.step(.1);assert.equal(fxg.kills,1);assert.equal(fxg.defeatFx.length,1);for(let i=0;i<6;i++)fxg.step(.1);assert.equal(fxg.defeatFx.length,0);console.log("Tiempos de evolución, mejoras preservadas y KO visual limitado verificados");
+
+const sample={mons:{a:{id:"a",hp:100,damage:20,interval:1,attack:"single",next:["b"],evo:10},b:{id:"b",hp:105,damage:21,interval:1,attack:"single",next:["z"],evo:15},z:{id:"z",hp:125,damage:25,interval:1,attack:"single"}}};prepareProgression(sample);assert.equal(sample.mons.a.evo,75);assert.equal(sample.mons.b.evo,120);assert(sample.mons.b.hp>=118);assert(sample.mons.z.basicUpgrade?.chain>0);const unchanged=JSON.stringify(sample);prepareProgression(sample);assert.equal(JSON.stringify(sample),unchanged);console.log("Mejora selectiva y progresión idempotente verificadas");
