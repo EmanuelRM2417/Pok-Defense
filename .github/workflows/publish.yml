@@ -24,6 +24,16 @@ jobs:
         run: node tools/import-catalog.mjs
       - name: Verificar distribución
         run: BALANCE_PATH=dist/balance.json node tests/engine.test.mjs
+      - name: Preparar dependencias de Chromium
+        shell: bash
+        run: |
+          # Microsoft packages are not required by Chromium. Disable only
+          # matching source files on this ephemeral GitHub-hosted runner.
+          for file in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            if [ -f "$file" ] && grep -q 'packages.microsoft.com/ubuntu/24.04/prod' "$file"; then
+              sudo mv "$file" "$file.disabled"
+            fi
+          done
       - name: Prueba de navegador
         run: |
           npm install --no-save playwright@1.51.1
