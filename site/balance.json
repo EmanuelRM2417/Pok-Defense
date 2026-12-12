@@ -1,0 +1,1496 @@
+{
+  "version": "0.1.0",
+  "mons": {
+    "bulbasaur": {
+      "id": "bulbasaur",
+      "name": "Bulbasaur",
+      "types": [
+        "planta",
+        "veneno"
+      ],
+      "category": "base",
+      "role": "Control",
+      "hp": 330,
+      "damage": 24,
+      "range": 2.8,
+      "interval": 1.2,
+      "attack": "slow",
+      "supers": [
+        "root",
+        "sleep",
+        "seed"
+      ],
+      "next": [
+        "ivysaur"
+      ],
+      "evo": 30
+    },
+    "ivysaur": {
+      "id": "ivysaur",
+      "name": "Ivysaur",
+      "types": [
+        "planta",
+        "veneno"
+      ],
+      "category": "base",
+      "role": "Control",
+      "hp": 480,
+      "damage": 34,
+      "range": 3.1,
+      "interval": 1.1,
+      "attack": "slow",
+      "supers": [
+        "root",
+        "sleep",
+        "seed"
+      ],
+      "next": [
+        "venusaur"
+      ],
+      "evo": 45
+    },
+    "venusaur": {
+      "id": "venusaur",
+      "name": "Venusaur",
+      "types": [
+        "planta",
+        "veneno"
+      ],
+      "category": "base",
+      "role": "Control",
+      "hp": 700,
+      "damage": 48,
+      "range": 3.4,
+      "interval": 1,
+      "attack": "slowPoison",
+      "supers": [
+        "root",
+        "sleep",
+        "seed"
+      ],
+      "mega": {
+        "name": "Mega Venusaur",
+        "charge": 105,
+        "duration": 24,
+        "damage": 1.25,
+        "hp": 1.4
+      }
+    },
+    "charmander": {
+      "id": "charmander",
+      "name": "Charmander",
+      "types": [
+        "fuego"
+      ],
+      "category": "base",
+      "role": "Daño explosivo",
+      "hp": 260,
+      "damage": 31,
+      "range": 2.6,
+      "interval": 1.3,
+      "attack": "splash",
+      "supers": [
+        "fire"
+      ],
+      "next": [
+        "charmeleon"
+      ],
+      "evo": 30
+    },
+    "charmeleon": {
+      "id": "charmeleon",
+      "name": "Charmeleon",
+      "types": [
+        "fuego"
+      ],
+      "category": "base",
+      "role": "Daño explosivo",
+      "hp": 400,
+      "damage": 44,
+      "range": 3,
+      "interval": 1.25,
+      "attack": "burnSplash",
+      "supers": [
+        "fire"
+      ],
+      "next": [
+        "charizard"
+      ],
+      "evo": 45
+    },
+    "charizard": {
+      "id": "charizard",
+      "name": "Charizard",
+      "types": [
+        "fuego",
+        "volador"
+      ],
+      "category": "base",
+      "role": "Daño explosivo",
+      "hp": 580,
+      "damage": 63,
+      "range": 3.3,
+      "interval": 1.2,
+      "attack": "fireZone",
+      "supers": [
+        "fire"
+      ],
+      "mega": {
+        "name": "Mega Charizard Y",
+        "charge": 120,
+        "duration": 25,
+        "damage": 1.7,
+        "hp": 1.1
+      }
+    },
+    "squirtle": {
+      "id": "squirtle",
+      "name": "Squirtle",
+      "types": [
+        "agua"
+      ],
+      "category": "base",
+      "role": "Daño único",
+      "hp": 300,
+      "damage": 54,
+      "range": 4,
+      "interval": 2.1,
+      "attack": "single",
+      "supers": [
+        "cannon",
+        "wave"
+      ],
+      "next": [
+        "wartortle"
+      ],
+      "evo": 30
+    },
+    "wartortle": {
+      "id": "wartortle",
+      "name": "Wartortle",
+      "types": [
+        "agua"
+      ],
+      "category": "base",
+      "role": "Daño único",
+      "hp": 470,
+      "damage": 90,
+      "range": 4.5,
+      "interval": 2.1,
+      "attack": "single",
+      "supers": [
+        "cannon",
+        "wave"
+      ],
+      "next": [
+        "blastoise"
+      ],
+      "evo": 45
+    },
+    "blastoise": {
+      "id": "blastoise",
+      "name": "Blastoise",
+      "types": [
+        "agua"
+      ],
+      "category": "base",
+      "role": "Daño único",
+      "hp": 690,
+      "damage": 165,
+      "range": 5.2,
+      "interval": 2.3,
+      "attack": "single",
+      "supers": [
+        "cannon",
+        "wave"
+      ],
+      "mega": {
+        "name": "Mega Blastoise",
+        "charge": 110,
+        "duration": 24,
+        "damage": 1.65,
+        "hp": 1.2
+      }
+    },
+    "rowlet": {
+      "id": "rowlet",
+      "name": "Rowlet",
+      "types": [
+        "planta",
+        "volador"
+      ],
+      "category": "base",
+      "role": "Daño único",
+      "hp": 245,
+      "damage": 42,
+      "range": 3,
+      "interval": 1.6,
+      "attack": "single",
+      "supers": [
+        "arrow"
+      ],
+      "next": [
+        "dartrix"
+      ],
+      "evo": 30
+    },
+    "dartrix": {
+      "id": "dartrix",
+      "name": "Dartrix",
+      "types": [
+        "planta",
+        "volador"
+      ],
+      "category": "base",
+      "role": "Daño único",
+      "hp": 390,
+      "damage": 58,
+      "range": 4.5,
+      "interval": 1.5,
+      "attack": "single",
+      "supers": [
+        "arrow"
+      ],
+      "next": [
+        "decidueye"
+      ],
+      "evo": 45
+    },
+    "decidueye": {
+      "id": "decidueye",
+      "name": "Decidueye",
+      "types": [
+        "planta",
+        "fantasma"
+      ],
+      "category": "base",
+      "role": "Daño único",
+      "hp": 540,
+      "damage": 82,
+      "range": 4.5,
+      "interval": 1.5,
+      "attack": "pierce",
+      "supers": [
+        "arrow"
+      ]
+    },
+    "litten": {
+      "id": "litten",
+      "name": "Litten",
+      "types": [
+        "fuego"
+      ],
+      "category": "interceptor",
+      "role": "Daño a distancia",
+      "hp": 480,
+      "damage": 33,
+      "range": 2.4,
+      "interval": 1.2,
+      "attack": "splash",
+      "supers": [
+        "claw",
+        "fire"
+      ],
+      "next": [
+        "torracat"
+      ],
+      "evo": 30
+    },
+    "torracat": {
+      "id": "torracat",
+      "name": "Torracat",
+      "types": [
+        "fuego"
+      ],
+      "category": "interceptor",
+      "role": "Daño a distancia",
+      "hp": 700,
+      "damage": 46,
+      "range": 3.2,
+      "interval": 1.2,
+      "attack": "splash",
+      "supers": [
+        "claw",
+        "fire"
+      ],
+      "radius": 1.2,
+      "next": [
+        "incineroar"
+      ],
+      "evo": 45
+    },
+    "incineroar": {
+      "id": "incineroar",
+      "name": "Incineroar",
+      "types": [
+        "fuego",
+        "siniestro"
+      ],
+      "category": "interceptor",
+      "role": "Daño a distancia",
+      "hp": 1050,
+      "damage": 66,
+      "range": 3.2,
+      "interval": 1.1,
+      "attack": "closeSwitch",
+      "supers": [
+        "claw",
+        "fire"
+      ],
+      "radius": 1.2
+    },
+    "popplio": {
+      "id": "popplio",
+      "name": "Popplio",
+      "types": [
+        "agua"
+      ],
+      "category": "base",
+      "role": "Support · Control",
+      "hp": 300,
+      "damage": 27,
+      "range": 3.4,
+      "interval": 1.5,
+      "attack": "bubbles",
+      "supers": [
+        "heal",
+        "bubble"
+      ],
+      "next": [
+        "brionne"
+      ],
+      "evo": 30
+    },
+    "brionne": {
+      "id": "brionne",
+      "name": "Brionne",
+      "types": [
+        "agua"
+      ],
+      "category": "base",
+      "role": "Support · Control",
+      "hp": 440,
+      "damage": 28,
+      "range": 3.6,
+      "interval": 1.5,
+      "attack": "bubbles3",
+      "supers": [
+        "heal",
+        "bubble"
+      ],
+      "next": [
+        "primarina"
+      ],
+      "evo": 45
+    },
+    "primarina": {
+      "id": "primarina",
+      "name": "Primarina",
+      "types": [
+        "agua",
+        "hada"
+      ],
+      "category": "base",
+      "role": "Support · Control",
+      "hp": 620,
+      "damage": 38,
+      "range": 3.8,
+      "interval": 1.4,
+      "attack": "bubbles3",
+      "supers": [
+        "heal",
+        "bubble"
+      ],
+      "aura": 8
+    },
+    "farfetchd": {
+      "id": "farfetchd",
+      "name": "Farfetch'd",
+      "types": [
+        "normal",
+        "volador"
+      ],
+      "category": "interceptor",
+      "role": "Daño cuerpo a cuerpo",
+      "hp": 440,
+      "damage": 35,
+      "range": 1.45,
+      "interval": 0.85,
+      "attack": "single",
+      "supers": [
+        "swift"
+      ]
+    },
+    "luvdisc": {
+      "id": "luvdisc",
+      "name": "Luvdisc",
+      "types": [
+        "agua"
+      ],
+      "category": "base",
+      "role": "Support",
+      "hp": 380,
+      "damage": 22,
+      "range": 3,
+      "interval": 1.3,
+      "attack": "bubbles",
+      "supers": [
+        "heal",
+        "bubble"
+      ]
+    },
+    "grimer": {
+      "id": "grimer",
+      "name": "Grimer",
+      "types": [
+        "veneno"
+      ],
+      "category": "base",
+      "role": "Daño explosivo",
+      "hp": 390,
+      "damage": 32,
+      "range": 2.8,
+      "interval": 1.4,
+      "attack": "poisonSplash",
+      "supers": [
+        "toxic"
+      ],
+      "next": [
+        "muk"
+      ],
+      "evo": 40
+    },
+    "muk": {
+      "id": "muk",
+      "name": "Muk",
+      "types": [
+        "veneno"
+      ],
+      "category": "base",
+      "role": "Daño explosivo",
+      "hp": 650,
+      "damage": 52,
+      "range": 3,
+      "interval": 1.3,
+      "attack": "poisonZone",
+      "supers": [
+        "toxic"
+      ]
+    },
+    "eevee": {
+      "id": "eevee",
+      "name": "Eevee",
+      "types": [
+        "normal"
+      ],
+      "category": "base",
+      "role": "Daño único",
+      "hp": 280,
+      "damage": 36,
+      "range": 3,
+      "interval": 1.2,
+      "attack": "single",
+      "supers": [
+        "swift"
+      ],
+      "next": [
+        "vaporeon",
+        "jolteon",
+        "flareon",
+        "espeon",
+        "umbreon",
+        "leafeon",
+        "glaceon",
+        "sylveon"
+      ],
+      "evo": 40
+    },
+    "vaporeon": {
+      "id": "vaporeon",
+      "name": "Vaporeon",
+      "types": [
+        "agua"
+      ],
+      "category": "interceptor",
+      "role": "Tanque",
+      "hp": 1000,
+      "damage": 45,
+      "range": 2.7,
+      "interval": 1.5,
+      "attack": "splash",
+      "supers": [
+        "wave",
+        "cannon"
+      ]
+    },
+    "jolteon": {
+      "id": "jolteon",
+      "name": "Jolteon",
+      "types": [
+        "electrico"
+      ],
+      "category": "base",
+      "role": "Daño único",
+      "hp": 470,
+      "damage": 60,
+      "range": 3.3,
+      "interval": 0.7,
+      "attack": "single",
+      "supers": [
+        "electric"
+      ]
+    },
+    "flareon": {
+      "id": "flareon",
+      "name": "Flareon",
+      "types": [
+        "fuego"
+      ],
+      "category": "base",
+      "role": "Daño explosivo",
+      "hp": 560,
+      "damage": 65,
+      "range": 3,
+      "interval": 1.2,
+      "attack": "burnSplash",
+      "supers": [
+        "fire"
+      ]
+    },
+    "espeon": {
+      "id": "espeon",
+      "name": "Espeon",
+      "types": [
+        "psiquico"
+      ],
+      "category": "base",
+      "role": "Daño único",
+      "hp": 470,
+      "damage": 100,
+      "range": 4,
+      "interval": 1.6,
+      "attack": "single",
+      "supers": [
+        "psychic"
+      ]
+    },
+    "umbreon": {
+      "id": "umbreon",
+      "name": "Umbreon",
+      "types": [
+        "siniestro"
+      ],
+      "category": "interceptor",
+      "role": "Tanque",
+      "hp": 1100,
+      "damage": 40,
+      "range": 1.7,
+      "interval": 1.3,
+      "attack": "slow",
+      "supers": [
+        "claw"
+      ]
+    },
+    "leafeon": {
+      "id": "leafeon",
+      "name": "Leafeon",
+      "types": [
+        "planta"
+      ],
+      "category": "interceptor",
+      "role": "Daño cuerpo a cuerpo",
+      "hp": 700,
+      "damage": 61,
+      "range": 1.6,
+      "interval": 0.75,
+      "attack": "single",
+      "supers": [
+        "root"
+      ]
+    },
+    "glaceon": {
+      "id": "glaceon",
+      "name": "Glaceon",
+      "types": [
+        "hielo"
+      ],
+      "category": "base",
+      "role": "Control",
+      "hp": 530,
+      "damage": 55,
+      "range": 3.8,
+      "interval": 1.25,
+      "attack": "slow",
+      "supers": [
+        "ice"
+      ]
+    },
+    "sylveon": {
+      "id": "sylveon",
+      "name": "Sylveon",
+      "types": [
+        "hada"
+      ],
+      "category": "base",
+      "role": "Support",
+      "hp": 590,
+      "damage": 38,
+      "range": 3.5,
+      "interval": 1.3,
+      "attack": "bubbles3",
+      "supers": [
+        "heal"
+      ]
+    },
+    "mimikyu": {
+      "id": "mimikyu",
+      "name": "Mimikyu",
+      "types": [
+        "fantasma",
+        "hada"
+      ],
+      "category": "hybrid",
+      "role": "Control / Daño a distancia",
+      "hp": 570,
+      "damage": 35,
+      "range": 3.3,
+      "interval": 1.25,
+      "attack": "slowWeaken",
+      "supers": [
+        "shadow"
+      ],
+      "fieldAttack": "single",
+      "fieldDamage": 2.6,
+      "fieldHp": 0.65
+    },
+    "snorlax": {
+      "id": "snorlax",
+      "name": "Snorlax",
+      "types": [
+        "normal"
+      ],
+      "category": "interceptor",
+      "role": "Tanque",
+      "hp": 1550,
+      "damage": 24,
+      "range": 1.5,
+      "interval": 1.3,
+      "attack": "single",
+      "supers": [
+        "swift"
+      ]
+    },
+    "cosmog": {
+      "id": "cosmog",
+      "name": "Cosmog",
+      "types": [
+        "psiquico"
+      ],
+      "category": "base",
+      "role": "Support",
+      "hp": 340,
+      "damage": 12,
+      "range": 2.8,
+      "interval": 1.5,
+      "attack": "slow",
+      "supers": [
+        "psychic"
+      ],
+      "legend": true,
+      "next": [
+        "cosmoem"
+      ],
+      "evo": 35
+    },
+    "cosmoem": {
+      "id": "cosmoem",
+      "name": "Cosmoem",
+      "types": [
+        "psiquico"
+      ],
+      "category": "base",
+      "role": "Support",
+      "hp": 650,
+      "damage": 18,
+      "range": 3,
+      "interval": 1.5,
+      "attack": "slow",
+      "supers": [
+        "psychic"
+      ],
+      "legend": true,
+      "next": [
+        "solgaleo",
+        "lunala"
+      ],
+      "evo": 50
+    },
+    "solgaleo": {
+      "id": "solgaleo",
+      "name": "Solgaleo",
+      "types": [
+        "psiquico",
+        "acero"
+      ],
+      "category": "interceptor",
+      "role": "Daño cuerpo a cuerpo",
+      "hp": 1400,
+      "damage": 125,
+      "range": 2.1,
+      "interval": 1.3,
+      "attack": "splash",
+      "supers": [
+        "solar"
+      ],
+      "legend": true,
+      "auraBuff": {
+        "hp": 1.2
+      }
+    },
+    "lunala": {
+      "id": "lunala",
+      "name": "Lunala",
+      "types": [
+        "psiquico",
+        "fantasma"
+      ],
+      "category": "base",
+      "role": "Daño explosivo",
+      "hp": 900,
+      "damage": 115,
+      "range": 4.5,
+      "interval": 1.5,
+      "attack": "pierce",
+      "supers": [
+        "lunar"
+      ],
+      "legend": true,
+      "auraBuff": {
+        "superDamage": 1.25
+      }
+    }
+  },
+  "skills": {
+    "root": {
+      "name": "Látigo Cepa",
+      "cd": 15,
+      "type": "planta",
+      "kind": "root",
+      "damage": 22,
+      "radius": 2.2,
+      "duration": 3
+    },
+    "sleep": {
+      "name": "Espora",
+      "cd": 35,
+      "type": "planta",
+      "kind": "sleep",
+      "damage": 0,
+      "radius": 0,
+      "duration": 5
+    },
+    "seed": {
+      "name": "Drenadoras",
+      "cd": 25,
+      "type": "planta",
+      "kind": "drain",
+      "damage": 12,
+      "radius": 1.6,
+      "duration": 5
+    },
+    "fire": {
+      "name": "Sofoco",
+      "cd": 26,
+      "type": "fuego",
+      "kind": "zone",
+      "damage": 36,
+      "radius": 2,
+      "duration": 5
+    },
+    "cannon": {
+      "name": "Hidrobomba",
+      "cd": 23,
+      "type": "agua",
+      "kind": "hit",
+      "damage": 250,
+      "radius": 0,
+      "duration": 0
+    },
+    "wave": {
+      "name": "Surf",
+      "cd": 20,
+      "type": "agua",
+      "kind": "push",
+      "damage": 65,
+      "radius": 2.5,
+      "duration": 0
+    },
+    "arrow": {
+      "name": "Puntada Sombría",
+      "cd": 20,
+      "type": "fantasma",
+      "kind": "pierce",
+      "damage": 130,
+      "radius": 0,
+      "duration": 0
+    },
+    "claw": {
+      "name": "Lariat Oscuro",
+      "cd": 18,
+      "type": "siniestro",
+      "kind": "hit",
+      "damage": 185,
+      "radius": 0,
+      "duration": 0
+    },
+    "heal": {
+      "name": "Canto Sanador",
+      "cd": 22,
+      "type": "hada",
+      "kind": "heal",
+      "damage": 150,
+      "radius": 3,
+      "duration": 0
+    },
+    "bubble": {
+      "name": "Aria Burbuja",
+      "cd": 22,
+      "type": "agua",
+      "kind": "hit",
+      "damage": 100,
+      "radius": 2,
+      "duration": 0
+    },
+    "toxic": {
+      "name": "Bomba Lodo",
+      "cd": 19,
+      "type": "veneno",
+      "kind": "zone",
+      "damage": 21,
+      "radius": 2,
+      "duration": 5
+    },
+    "shadow": {
+      "name": "Bola Sombra",
+      "cd": 22,
+      "type": "fantasma",
+      "kind": "hit",
+      "damage": 145,
+      "radius": 1.2,
+      "duration": 0
+    },
+    "swift": {
+      "name": "Rapidez",
+      "cd": 15,
+      "type": "normal",
+      "kind": "hit",
+      "damage": 90,
+      "radius": 1.4,
+      "duration": 0
+    },
+    "ice": {
+      "name": "Rayo Hielo",
+      "cd": 20,
+      "type": "hielo",
+      "kind": "root",
+      "damage": 90,
+      "radius": 1.6,
+      "duration": 3
+    },
+    "psychic": {
+      "name": "Psíquico",
+      "cd": 22,
+      "type": "psiquico",
+      "kind": "hit",
+      "damage": 150,
+      "radius": 1.5,
+      "duration": 0
+    },
+    "electric": {
+      "name": "Rayo",
+      "cd": 18,
+      "type": "electrico",
+      "kind": "hit",
+      "damage": 135,
+      "radius": 1,
+      "duration": 0
+    },
+    "solar": {
+      "name": "Meteoimpacto",
+      "cd": 35,
+      "type": "acero",
+      "kind": "hit",
+      "damage": 330,
+      "radius": 2,
+      "duration": 0
+    },
+    "lunar": {
+      "name": "Rayo Umbrío",
+      "cd": 40,
+      "type": "fantasma",
+      "kind": "pierce",
+      "damage": 340,
+      "radius": 0,
+      "duration": 0
+    }
+  },
+  "balls": {
+    "poke": {
+      "name": "Poké Ball",
+      "desc": "Sin modificador",
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1
+    },
+    "heal": {
+      "name": "Sana Ball",
+      "desc": "Regenera 2% de PS/s",
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0.02,
+      "evo": 1
+    },
+    "dusk": {
+      "name": "Ocaso Ball",
+      "desc": "+20% daño · −20% alcance",
+      "damage": 1.2,
+      "range": 0.8,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1
+    },
+    "master": {
+      "name": "Master Ball",
+      "desc": "−25% tiempo de recarga de súper",
+      "damage": 1,
+      "range": 1,
+      "cd": 0.75,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1
+    },
+    "quick": {
+      "name": "Veloz Ball",
+      "desc": "−20% intervalo de ataque · −15% daño",
+      "damage": 0.85,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 0.8,
+      "regen": 0,
+      "evo": 1
+    },
+    "heavy": {
+      "name": "Peso Ball",
+      "desc": "+30% PS · +15% intervalo",
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 1.3,
+      "interval": 1.15,
+      "regen": 0,
+      "evo": 1
+    },
+    "friend": {
+      "name": "Amigo Ball",
+      "desc": "+25% curación otorgada",
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "heal": 1.25
+    },
+    "fast": {
+      "name": "Rapid Ball",
+      "desc": "−25% tiempo de evolución",
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 0.75
+    }
+  },
+  "enemies": {
+    "rattata": {
+      "name": "Rattata",
+      "types": [
+        "normal"
+      ],
+      "hp": 85,
+      "speed": 0.83,
+      "damage": 15,
+      "range": 0,
+      "behavior": "advance"
+    },
+    "zubat": {
+      "name": "Zubat",
+      "types": [
+        "veneno",
+        "volador"
+      ],
+      "hp": 95,
+      "speed": 1.25,
+      "damage": 12,
+      "range": 0,
+      "behavior": "advance"
+    },
+    "geodude": {
+      "name": "Geodude",
+      "types": [
+        "roca",
+        "tierra"
+      ],
+      "hp": 210,
+      "speed": 0.52,
+      "damage": 23,
+      "range": 1.2,
+      "behavior": "intercept"
+    },
+    "poipole": {
+      "name": "Poipole",
+      "types": [
+        "veneno"
+      ],
+      "hp": 190,
+      "speed": 0.88,
+      "damage": 27,
+      "range": 2.2,
+      "behavior": "attack"
+    },
+    "pheromosa": {
+      "name": "Pheromosa",
+      "types": [
+        "bicho",
+        "lucha"
+      ],
+      "hp": 180,
+      "speed": 1.65,
+      "damage": 42,
+      "range": 1.15,
+      "behavior": "attack"
+    },
+    "xurkitree": {
+      "name": "Xurkitree",
+      "types": [
+        "electrico"
+      ],
+      "hp": 310,
+      "speed": 0.65,
+      "damage": 45,
+      "range": 3.2,
+      "behavior": "attack"
+    },
+    "buzzwole": {
+      "name": "Buzzwole",
+      "types": [
+        "bicho",
+        "lucha"
+      ],
+      "hp": 600,
+      "speed": 0.5,
+      "damage": 75,
+      "range": 1.3,
+      "behavior": "intercept"
+    },
+    "toucannon": {
+      "name": "Toucannon",
+      "types": [
+        "normal",
+        "volador"
+      ],
+      "hp": 280,
+      "speed": 0.72,
+      "damage": 35,
+      "range": 3.2,
+      "behavior": "attack",
+      "specials": [
+        "brave",
+        "seed",
+        "tailwind"
+      ]
+    },
+    "guzzlord": {
+      "name": "Guzzlord",
+      "types": [
+        "siniestro",
+        "dragon"
+      ],
+      "hp": 2300,
+      "speed": 0.38,
+      "damage": 110,
+      "range": 1.5,
+      "behavior": "intercept",
+      "boss": true,
+      "specials": [
+        "brave"
+      ]
+    },
+    "solgaleo": {
+      "name": "Solgaleo",
+      "types": [
+        "psiquico",
+        "acero"
+      ],
+      "hp": 1900,
+      "speed": 0.52,
+      "damage": 90,
+      "range": 1.5,
+      "behavior": "attack",
+      "boss": true,
+      "specials": [
+        "brave"
+      ]
+    },
+    "lunala": {
+      "name": "Lunala",
+      "types": [
+        "psiquico",
+        "fantasma"
+      ],
+      "hp": 1800,
+      "speed": 0.52,
+      "damage": 80,
+      "range": 3.5,
+      "behavior": "attack",
+      "boss": true,
+      "specials": [
+        "seed",
+        "tailwind"
+      ]
+    }
+  },
+  "trainers": {
+    "red": {
+      "name": "Rojo",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0
+    },
+    "cynthia": {
+      "name": "Cynthia",
+      "desc": "+25% daño",
+      "hp": 1,
+      "damage": 1.25,
+      "leech": 0
+    },
+    "misty": {
+      "name": "Misty",
+      "desc": "Absorbe 20% del daño infligido",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0.2
+    }
+  },
+  "chart": {
+    "normal": [
+      [],
+      [
+        "roca",
+        "acero"
+      ],
+      [
+        "fantasma"
+      ]
+    ],
+    "fuego": [
+      [
+        "planta",
+        "hielo",
+        "bicho",
+        "acero"
+      ],
+      [
+        "fuego",
+        "agua",
+        "roca",
+        "dragon"
+      ],
+      []
+    ],
+    "agua": [
+      [
+        "fuego",
+        "tierra",
+        "roca"
+      ],
+      [
+        "agua",
+        "planta",
+        "dragon"
+      ],
+      []
+    ],
+    "electrico": [
+      [
+        "agua",
+        "volador"
+      ],
+      [
+        "electrico",
+        "planta",
+        "dragon"
+      ],
+      [
+        "tierra"
+      ]
+    ],
+    "planta": [
+      [
+        "agua",
+        "tierra",
+        "roca"
+      ],
+      [
+        "fuego",
+        "planta",
+        "veneno",
+        "volador",
+        "bicho",
+        "dragon",
+        "acero"
+      ],
+      []
+    ],
+    "hielo": [
+      [
+        "planta",
+        "tierra",
+        "volador",
+        "dragon"
+      ],
+      [
+        "fuego",
+        "agua",
+        "hielo",
+        "acero"
+      ],
+      []
+    ],
+    "lucha": [
+      [
+        "normal",
+        "hielo",
+        "roca",
+        "siniestro",
+        "acero"
+      ],
+      [
+        "veneno",
+        "volador",
+        "psiquico",
+        "bicho",
+        "hada"
+      ],
+      [
+        "fantasma"
+      ]
+    ],
+    "veneno": [
+      [
+        "planta",
+        "hada"
+      ],
+      [
+        "veneno",
+        "tierra",
+        "roca",
+        "fantasma"
+      ],
+      [
+        "acero"
+      ]
+    ],
+    "tierra": [
+      [
+        "fuego",
+        "electrico",
+        "veneno",
+        "roca",
+        "acero"
+      ],
+      [
+        "planta",
+        "bicho"
+      ],
+      [
+        "volador"
+      ]
+    ],
+    "volador": [
+      [
+        "planta",
+        "lucha",
+        "bicho"
+      ],
+      [
+        "electrico",
+        "roca",
+        "acero"
+      ],
+      []
+    ],
+    "psiquico": [
+      [
+        "lucha",
+        "veneno"
+      ],
+      [
+        "psiquico",
+        "acero"
+      ],
+      [
+        "siniestro"
+      ]
+    ],
+    "bicho": [
+      [
+        "planta",
+        "psiquico",
+        "siniestro"
+      ],
+      [
+        "fuego",
+        "lucha",
+        "veneno",
+        "volador",
+        "fantasma",
+        "acero",
+        "hada"
+      ],
+      []
+    ],
+    "roca": [
+      [
+        "fuego",
+        "hielo",
+        "volador",
+        "bicho"
+      ],
+      [
+        "lucha",
+        "tierra",
+        "acero"
+      ],
+      []
+    ],
+    "fantasma": [
+      [
+        "psiquico",
+        "fantasma"
+      ],
+      [
+        "siniestro"
+      ],
+      [
+        "normal"
+      ]
+    ],
+    "dragon": [
+      [
+        "dragon"
+      ],
+      [
+        "acero"
+      ],
+      [
+        "hada"
+      ]
+    ],
+    "siniestro": [
+      [
+        "psiquico",
+        "fantasma"
+      ],
+      [
+        "lucha",
+        "siniestro",
+        "hada"
+      ],
+      []
+    ],
+    "acero": [
+      [
+        "hielo",
+        "roca",
+        "hada"
+      ],
+      [
+        "fuego",
+        "agua",
+        "electrico",
+        "acero"
+      ],
+      []
+    ],
+    "hada": [
+      [
+        "lucha",
+        "dragon",
+        "siniestro"
+      ],
+      [
+        "fuego",
+        "veneno",
+        "acero"
+      ],
+      []
+    ]
+  },
+  "regions": {
+    "Kanto": [
+      "bulbasaur",
+      "charmander",
+      "squirtle",
+      "farfetchd"
+    ],
+    "Alola": [
+      "rowlet",
+      "litten",
+      "popplio",
+      "luvdisc"
+    ]
+  },
+  "pool": [
+    "bulbasaur",
+    "charmander",
+    "squirtle",
+    "rowlet",
+    "litten",
+    "popplio",
+    "farfetchd",
+    "luvdisc",
+    "grimer",
+    "eevee",
+    "mimikyu",
+    "snorlax",
+    "cosmog"
+  ],
+  "settings": {
+    "waveSeconds": 38,
+    "storyWaves": 10,
+    "maxTeam": 6,
+    "cityHP": 1200,
+    "respawn": 12,
+    "moveCooldown": 2,
+    "difficultyCap": 3.1,
+    "maxEnemies": 105,
+    "maxCities": 5,
+    "gachaCost": 4
+  }
+}
