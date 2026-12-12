@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "mons": {
     "bulbasaur": {
       "id": "bulbasaur",
@@ -23,7 +23,8 @@
       "next": [
         "ivysaur"
       ],
-      "evo": 30
+      "evo": 30,
+      "dex": 1
     },
     "ivysaur": {
       "id": "ivysaur",
@@ -47,7 +48,8 @@
       "next": [
         "venusaur"
       ],
-      "evo": 45
+      "evo": 45,
+      "dex": 2
     },
     "venusaur": {
       "id": "venusaur",
@@ -73,8 +75,11 @@
         "charge": 105,
         "duration": 24,
         "damage": 1.25,
-        "hp": 1.4
-      }
+        "hp": 1.4,
+        "spriteDex": 10033,
+        "pmdForm": "0001"
+      },
+      "dex": 3
     },
     "charmander": {
       "id": "charmander",
@@ -95,7 +100,8 @@
       "next": [
         "charmeleon"
       ],
-      "evo": 30
+      "evo": 30,
+      "dex": 4
     },
     "charmeleon": {
       "id": "charmeleon",
@@ -116,7 +122,8 @@
       "next": [
         "charizard"
       ],
-      "evo": 45
+      "evo": 45,
+      "dex": 5
     },
     "charizard": {
       "id": "charizard",
@@ -140,8 +147,11 @@
         "charge": 120,
         "duration": 25,
         "damage": 1.7,
-        "hp": 1.1
-      }
+        "hp": 1.1,
+        "spriteDex": 10035,
+        "pmdForm": "0002"
+      },
+      "dex": 6
     },
     "squirtle": {
       "id": "squirtle",
@@ -163,7 +173,8 @@
       "next": [
         "wartortle"
       ],
-      "evo": 30
+      "evo": 30,
+      "dex": 7
     },
     "wartortle": {
       "id": "wartortle",
@@ -185,7 +196,8 @@
       "next": [
         "blastoise"
       ],
-      "evo": 45
+      "evo": 45,
+      "dex": 8
     },
     "blastoise": {
       "id": "blastoise",
@@ -209,8 +221,11 @@
         "charge": 110,
         "duration": 24,
         "damage": 1.65,
-        "hp": 1.2
-      }
+        "hp": 1.2,
+        "spriteDex": 10036,
+        "pmdForm": "0001"
+      },
+      "dex": 9
     },
     "rowlet": {
       "id": "rowlet",
@@ -232,7 +247,8 @@
       "next": [
         "dartrix"
       ],
-      "evo": 30
+      "evo": 30,
+      "dex": 722
     },
     "dartrix": {
       "id": "dartrix",
@@ -254,7 +270,8 @@
       "next": [
         "decidueye"
       ],
-      "evo": 45
+      "evo": 45,
+      "dex": 723
     },
     "decidueye": {
       "id": "decidueye",
@@ -272,7 +289,8 @@
       "attack": "pierce",
       "supers": [
         "arrow"
-      ]
+      ],
+      "dex": 724
     },
     "litten": {
       "id": "litten",
@@ -294,7 +312,9 @@
       "next": [
         "torracat"
       ],
-      "evo": 30
+      "evo": 30,
+      "dex": 725,
+      "radius": 0.9
     },
     "torracat": {
       "id": "torracat",
@@ -317,7 +337,8 @@
       "next": [
         "incineroar"
       ],
-      "evo": 45
+      "evo": 45,
+      "dex": 726
     },
     "incineroar": {
       "id": "incineroar",
@@ -337,7 +358,8 @@
         "claw",
         "fire"
       ],
-      "radius": 1.2
+      "radius": 1.2,
+      "dex": 727
     },
     "popplio": {
       "id": "popplio",
@@ -359,7 +381,8 @@
       "next": [
         "brionne"
       ],
-      "evo": 30
+      "evo": 30,
+      "dex": 728
     },
     "brionne": {
       "id": "brionne",
@@ -381,7 +404,8 @@
       "next": [
         "primarina"
       ],
-      "evo": 45
+      "evo": 45,
+      "dex": 729
     },
     "primarina": {
       "id": "primarina",
@@ -401,7 +425,8 @@
         "heal",
         "bubble"
       ],
-      "aura": 8
+      "aura": 8,
+      "dex": 730
     },
     "farfetchd": {
       "id": "farfetchd",
@@ -419,7 +444,8 @@
       "attack": "single",
       "supers": [
         "swift"
-      ]
+      ],
+      "dex": 83
     },
     "luvdisc": {
       "id": "luvdisc",
@@ -437,7 +463,8 @@
       "supers": [
         "heal",
         "bubble"
-      ]
+      ],
+      "dex": 370
     },
     "grimer": {
       "id": "grimer",
@@ -458,7 +485,8 @@
       "next": [
         "muk"
       ],
-      "evo": 40
+      "evo": 40,
+      "dex": 88
     },
     "muk": {
       "id": "muk",
@@ -475,7 +503,8 @@
       "attack": "poisonZone",
       "supers": [
         "toxic"
-      ]
+      ],
+      "dex": 89
     },
     "eevee": {
       "id": "eevee",
@@ -503,7 +532,8 @@
         "glaceon",
         "sylveon"
       ],
-      "evo": 40
+      "evo": 40,
+      "dex": 133
     },
     "vaporeon": {
       "id": "vaporeon",
@@ -521,7 +551,8 @@
       "supers": [
         "wave",
         "cannon"
-      ]
+      ],
+      "dex": 134
     },
     "jolteon": {
       "id": "jolteon",
@@ -538,7 +569,8 @@
       "attack": "single",
       "supers": [
         "electric"
-      ]
+      ],
+      "dex": 135
     },
     "flareon": {
       "id": "flareon",
@@ -555,7 +587,8 @@
       "attack": "burnSplash",
       "supers": [
         "fire"
-      ]
+      ],
+      "dex": 136
     },
     "espeon": {
       "id": "espeon",
@@ -572,7 +605,8 @@
       "attack": "single",
       "supers": [
         "psychic"
-      ]
+      ],
+      "dex": 196
     },
     "umbreon": {
       "id": "umbreon",
@@ -589,7 +623,8 @@
       "attack": "slow",
       "supers": [
         "claw"
-      ]
+      ],
+      "dex": 197
     },
     "leafeon": {
       "id": "leafeon",
@@ -606,7 +641,8 @@
       "attack": "single",
       "supers": [
         "root"
-      ]
+      ],
+      "dex": 470
     },
     "glaceon": {
       "id": "glaceon",
@@ -623,7 +659,8 @@
       "attack": "slow",
       "supers": [
         "ice"
-      ]
+      ],
+      "dex": 471
     },
     "sylveon": {
       "id": "sylveon",
@@ -640,7 +677,8 @@
       "attack": "bubbles3",
       "supers": [
         "heal"
-      ]
+      ],
+      "dex": 700
     },
     "mimikyu": {
       "id": "mimikyu",
@@ -661,7 +699,8 @@
       ],
       "fieldAttack": "single",
       "fieldDamage": 2.6,
-      "fieldHp": 0.65
+      "fieldHp": 0.65,
+      "dex": 778
     },
     "snorlax": {
       "id": "snorlax",
@@ -678,7 +717,8 @@
       "attack": "single",
       "supers": [
         "swift"
-      ]
+      ],
+      "dex": 143
     },
     "cosmog": {
       "id": "cosmog",
@@ -700,7 +740,11 @@
       "next": [
         "cosmoem"
       ],
-      "evo": 35
+      "evo": 35,
+      "dex": 789,
+      "auraBuff": {
+        "hp": 1.05
+      }
     },
     "cosmoem": {
       "id": "cosmoem",
@@ -723,7 +767,11 @@
         "solgaleo",
         "lunala"
       ],
-      "evo": 50
+      "evo": 50,
+      "dex": 790,
+      "auraBuff": {
+        "hp": 1.1
+      }
     },
     "solgaleo": {
       "id": "solgaleo",
@@ -745,7 +793,8 @@
       "legend": true,
       "auraBuff": {
         "hp": 1.2
-      }
+      },
+      "dex": 791
     },
     "lunala": {
       "id": "lunala",
@@ -767,7 +816,8 @@
       "legend": true,
       "auraBuff": {
         "superDamage": 1.25
-      }
+      },
+      "dex": 792
     }
   },
   "skills": {
@@ -1035,7 +1085,8 @@
       "speed": 0.83,
       "damage": 15,
       "range": 0,
-      "behavior": "advance"
+      "behavior": "advance",
+      "dex": 19
     },
     "zubat": {
       "name": "Zubat",
@@ -1047,7 +1098,8 @@
       "speed": 1.25,
       "damage": 12,
       "range": 0,
-      "behavior": "advance"
+      "behavior": "advance",
+      "dex": 41
     },
     "geodude": {
       "name": "Geodude",
@@ -1059,7 +1111,8 @@
       "speed": 0.52,
       "damage": 23,
       "range": 1.2,
-      "behavior": "intercept"
+      "behavior": "intercept",
+      "dex": 74
     },
     "poipole": {
       "name": "Poipole",
@@ -1070,7 +1123,8 @@
       "speed": 0.88,
       "damage": 27,
       "range": 2.2,
-      "behavior": "attack"
+      "behavior": "attack",
+      "dex": 803
     },
     "pheromosa": {
       "name": "Pheromosa",
@@ -1082,7 +1136,8 @@
       "speed": 1.65,
       "damage": 42,
       "range": 1.15,
-      "behavior": "attack"
+      "behavior": "attack",
+      "dex": 795
     },
     "xurkitree": {
       "name": "Xurkitree",
@@ -1093,7 +1148,8 @@
       "speed": 0.65,
       "damage": 45,
       "range": 3.2,
-      "behavior": "attack"
+      "behavior": "attack",
+      "dex": 796
     },
     "buzzwole": {
       "name": "Buzzwole",
@@ -1105,7 +1161,8 @@
       "speed": 0.5,
       "damage": 75,
       "range": 1.3,
-      "behavior": "intercept"
+      "behavior": "intercept",
+      "dex": 794
     },
     "toucannon": {
       "name": "Toucannon",
@@ -1122,7 +1179,8 @@
         "brave",
         "seed",
         "tailwind"
-      ]
+      ],
+      "dex": 733
     },
     "guzzlord": {
       "name": "Guzzlord",
@@ -1138,7 +1196,8 @@
       "boss": true,
       "specials": [
         "brave"
-      ]
+      ],
+      "dex": 799
     },
     "solgaleo": {
       "name": "Solgaleo",
@@ -1154,7 +1213,8 @@
       "boss": true,
       "specials": [
         "brave"
-      ]
+      ],
+      "dex": 791
     },
     "lunala": {
       "name": "Lunala",
@@ -1171,7 +1231,8 @@
       "specials": [
         "seed",
         "tailwind"
-      ]
+      ],
+      "dex": 792
     }
   },
   "trainers": {
