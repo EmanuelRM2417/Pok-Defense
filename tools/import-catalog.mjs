@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 function parseCSV(s){let rows=[],r=[],v="",q=false;for(let i=0;i<s.length;i++){const x=s[i];if(q){if(x==='"'&&s[i+1]==='"'){v+='"';i++}else if(x==='"')q=false;else v+=x}else if(x==='"')q=true;else if(x===','){r.push(v);v=""}else if(x==='\n'){r.push(v.replace(/\r$/,""));rows.push(r);r=[];v=""}else v+=x}if(v||r.length){r.push(v.replace(/\r$/,""));rows.push(r)}const h=rows.shift();return rows.filter(r=>r.length===h.length).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])))}
 function buildCatalog(curated,tables,overrides={}){
- const c=JSON.parse(JSON.stringify(curated));c.version="0.3.0";
+ const c=JSON.parse(JSON.stringify(curated));c.version=curated.version;
  const typ=["","normal","lucha","volador","veneno","tierra","roca","bicho","fantasma","acero","fuego","agua","planta","electrico","psiquico","hielo","dragon","siniestro","hada"];
  const speciesById=new Map(tables.pokemon_species.map(s=>[+s.id,s])),ps=new Map(tables.pokemon.map(p=>[+p.id,p])),defaults=new Map(tables.pokemon.filter(p=>p.is_default==="1").map(p=>[+p.species_id,p]));
  const types=new Map(),stats=new Map(),kids=new Map(),names=new Map();
@@ -53,7 +53,7 @@ function buildCatalog(curated,tables,overrides={}){
  for(const d of Object.values(all)){if(d.megas?.length){if(d.mega){const existing=d.megas.findIndex(m=>m.spriteDex===d.mega.spriteDex);if(existing>=0)d.megas[existing]=d.mega;else d.megas.push(d.mega)}d.mega=d.megas[0]}else if(d.mega)d.megas=[d.mega]}
  for(const id of ["farfetchd","luvdisc","pyukumuku","unown","chatot","stunfisk","dedenne","pincurchin","squawkabilly"]){if(all[id]){delete all[id].next;delete all[id].evo}}
  if(all.hydreigon)all.hydreigon.supers=[...new Set(['dracometeor',...all.hydreigon.supers])];
- c.mons=all;c.regions=regions;c.pool=[...new Set([...Object.values(regions).flat(),...Object.values(all).filter(d=>d.stage===0||d.staticForm||d.legend&&!d.next).map(d=>d.id),...curated.pool])].filter(id=>all[id]);
+ for(const d of Object.values(all)){if(d.mega)d.mega=({...d.mega,duration:10,damage:Math.max(2.5,d.mega.damage||1),hp:Math.max(1.5,d.mega.hp||1),interval:.55,range:1.15,burst:1.8,burstRadius:2.5});if(d.megas)d.megas=d.megas.map(m=>({...m,duration:10,damage:Math.max(2.5,m.damage||1),hp:Math.max(1.5,m.hp||1),interval:.55,range:1.15,burst:1.8,burstRadius:2.5}));}c.mons=all;c.regions=regions;c.pool=[...new Set([...Object.values(regions).flat(),...Object.values(all).filter(d=>d.stage===0||d.staticForm||d.legend&&!d.next).map(d=>d.id),...curated.pool])].filter(id=>all[id]);
  // Advanced forms are available by evolving; the catalogue includes all species.
  c.dexCount=speciesById.size;
  c.enemies={...c.enemies};

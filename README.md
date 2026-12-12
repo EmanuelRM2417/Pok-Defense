@@ -18,3 +18,6 @@ Los ejemplos de Kanto, Alola, Eevee, Grimer, Mimikyu, Cosmog y sus evoluciones t
 
 ## Interfaz y combate
 Navegación por pantallas, Pokédex con ficha y afinidades, campaña secuencial de 71 encuentros, 39 Balls. Supers de activación directa, prioridades independientes, tarjetas de evolución ramificada y mapa ampliado con zoom. Los nuevos valores son experimentales; los sprites especiales dependen de las fuentes externas. La importación genera mecánicas para las especies no diseñadas individualmente.
+
+## Control de combate
+Pantalla de combate a viewport completo, rueda para zoom, navegación por casillas con mouse o WASD/flechas y Enter, teclas configurables, diálogos internos y academia interactiva de once pasos. Megas de 10 segundos, con multiplicadores explosivos configurados en datos. No se modifica el equipo ni las fichas de la cuenta al entrenar.
