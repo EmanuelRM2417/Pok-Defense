@@ -1,14 +1,14 @@
 # PokéDefense
-Tower Defense PvE no oficial. HTML, CSS, módulos JS y Canvas 2D. Publicación manual desde GitHub Actions.
+Tower Defense PvE no oficial. HTML, CSS, módulos JS y Canvas 2D. Publicación automática de cambios del juego en main, con pruebas previas y verificación pública.
 
 ## Publicar
-Actions → Publicar juego → Run workflow (main). El workflow importa los CSV públicos de PokéAPI, preserva los ataques y estadísticas personalizados del catálogo base, aplica balance-overrides.json, verifica el catálogo y publica dist/. Requiere acceso de red y Pages configurado en Actions. Si una descarga o prueba falla, no publica una versión incompleta.
+Los cambios del juego en main activan Publicar juego automáticamente. Run workflow queda como respaldo. El workflow importa los CSV públicos de PokéAPI, preserva los ataques y estadísticas personalizados del catálogo base, aplica balance-overrides.json, verifica el catálogo y publica dist/. Requiere acceso de red y Pages configurado en Actions. Si una descarga o prueba falla, no publica una versión incompleta.
 
 ## Catálogo
 El importador exige al menos 1025 especies, genera familias y evoluciones, agrega formas no exclusivas de combate, megas y nueve regiones. Todas las familias se desbloquean con fichas gratuitas; la Pokédex muestra las etapas evolutivas. Los Pokémon importados automáticamente tienen mecánicas y balance derivados de estadísticas y roles; NO son diseños personalizados individuales. El catálogo generado se construye al publicar, no está guardado entero en Git. Algunos sprites/formas pueden no existir en las fuentes externas.
 
 ## Gráficos
-PMD SpriteCollab (XML y hojas animadas bajo demanda), sprite real alternativo de PokéAPI si falta una animación. Efectos y objetos pixel art de PMDCollab RawAsset: proyectiles, impactos, estados, portales, casas, árboles; Poké Balls de PokéAPI. Respaldo de efectos pixel art originales. No se usan cuadrados con letras. Las formas que no tienen ruta PMD verificada usan sprite estático. Créditos en site/credits.html. Recursos de terceros sujetos a derechos y atribución; no existe licencia oficial de Pokémon ni garantía de disponibilidad. No monetizar. Considerar mantener el proyecto privado hasta disponer de autorización.
+PMD SpriteCollab (XML y hojas animadas bajo demanda), sprite real alternativo de PokéAPI si falta una animación. Efectos y objetos pixel art de PMDCollab RawAsset: proyectiles, impactos, estados, portales, casas, árboles; Poké Balls de pixel art local. Respaldo de efectos pixel art originales. No se usan cuadrados con letras. Las formas que no tienen ruta PMD verificada usan sprite estático. Créditos en site/credits.html. Recursos de terceros sujetos a derechos y atribución; no existe licencia oficial de Pokémon ni garantía de disponibilidad. No monetizar. Considerar mantener el proyecto privado hasta disponer de autorización.
 
 ## Balance
 Actions → Balancear → Run workflow. Requiere acceso de escritura de GitHub, valida el valor y guarda balance-overrides.json. No se publican credenciales ni un panel de administración. Después ejecutar Publicar juego. El panel visual privado con autenticación de servidor queda pendiente (Pages no ofrece autenticación de edición propia).

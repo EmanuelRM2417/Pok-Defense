@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check site/app.mjs && node --check site/graphics.mjs && node --check site/ball-art.mjs && node tests/engine.test.mjs && node tests/ball-art.test.mjs
+      - run: node --check site/app.mjs && node --check site/graphics.mjs && node --check site/ball-art.mjs && node --check site/arena-art.mjs && node tests/engine.test.mjs && node tests/ball-art.test.mjs
       - name: Importar catálogo y preparar distribución
         run: node tools/import-catalog.mjs
       - name: Verificar distribución
