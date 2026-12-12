@@ -1,19 +1,17 @@
-# Pok-Defense — alfa 0.1
+# PokéDefense
+Tower Defense PvE no oficial. HTML, CSS, módulos JS y Canvas 2D. Publicación manual desde GitHub Actions.
 
-Tower Defense táctico PvE, prototipo no oficial. Sin dependencias ni compilación del cliente: HTML, CSS, módulos JS y Canvas 2D. Sprites animados PMD bajo demanda, sprites estáticos alternativos de PokéAPI y efectos pixel art originales. Los recursos remotos requieren conexión y pueden fallar; consultar créditos.
+## Publicar
+Actions → Publicar juego → Run workflow (main). El workflow importa los CSV públicos de PokéAPI, preserva los ataques y estadísticas personalizados del catálogo base, aplica balance-overrides.json, verifica el catálogo y publica dist/. Requiere acceso de red y Pages configurado en Actions. Si una descarga o prueba falla, no publica una versión incompleta.
 
-## Jugar / publicar
-En GitHub, Settings > Pages > Build and deployment > Source: GitHub Actions (una sola vez). Después Actions > Publicar juego > Run workflow > main. El workflow ejecuta pruebas y publica únicamente site/. No hay despliegues automáticos. Para desarrollo local: servidor HTTP estático sobre site/; no abrir index con file://.
+## Catálogo
+El importador exige al menos 1025 especies, genera familias y evoluciones, agrega formas no exclusivas de combate, megas y nueve regiones. Todas las familias se desbloquean con fichas gratuitas; la Pokédex muestra las etapas evolutivas. Los Pokémon importados automáticamente tienen mecánicas y balance derivados de estadísticas y roles; NO son diseños personalizados individuales. El catálogo generado se construye al publicar, no está guardado entero en Git. Algunos sprites/formas pueden no existir en las fuentes externas.
+
+## Gráficos
+PMD SpriteCollab (XML y hojas animadas bajo demanda), sprite real alternativo de PokéAPI si falta una animación. Efectos pixel art originales de proyectiles e impactos por tipo, no se usan cuadrados con letras. Las formas que no tienen ruta PMD verificada usan sprite estático. Créditos en site/credits.html. Recursos de terceros sujetos a derechos y atribución; no existe licencia oficial de Pokémon ni garantía de disponibilidad. No monetizar. Considerar mantener el proyecto privado hasta disponer de autorización.
 
 ## Balance
-site/balance.json es la fuente de verdad. Workflow manual **Balancear** (solo colaboradores con permisos de escritura) cambia un parámetro numérico existente y valida las pruebas antes de confirmar. No expone una contraseña ni un panel administrativo público. El futuro editor visual privado puede usar los mismos datos y API de servidor con autenticación; no guardar tokens en el cliente. Para aplicar cambios al juego publicado, ejecutar Publicar juego. No se publican workflows ni pruebas ni documentos internos. Este repositorio es público; sus fuentes y datos son visibles. Para confidencialidad cambiar a privado y configurar alojamiento privado compatible.
+Actions → Balancear → Run workflow. Requiere acceso de escritura de GitHub, valida el valor y guarda balance-overrides.json. No se publican credenciales ni un panel de administración. Después ejecutar Publicar juego. El panel visual privado con autenticación de servidor queda pendiente (Pages no ofrece autenticación de edición propia).
 
-## Alcance
-Kanto y Alola con 3 iniciales + 1 sin evolución (Farfetch’d / Luvdisc), colección, equipos hasta 6 y un legendario, gacha de fichas ganadas y misiones locales, ocho Balls, 13 familias seleccionables, evoluciones por tiempo, Eevee y Cosmoem ramificados, tres megas, supers manuales, interceptores e híbrido Mimikyu, tipos (inmunidades ×0.5), enemigos especializados y entrenadores, campaña de 10 oleadas e infinito con expansión hasta cinco ciudades y multiplicador tope. Pausa y velocidad ×2. Balance inicial experimental, no se ha probado en la PC del usuario.
-
-## Pendiente
-Verificar cobertura, anclajes y atribución detallada de sprites PMD y autorización de los titulares; catálogo completo y regiones restantes; más evoluciones, Nincada, megas y formas; ataques únicos para todas las especies; selección de objetivos enemigos más rica; mapas infinitos con expansión por chunks más allá de cinco ciudades, cámara dedicada, más jefes y telegráficos, balance y pruebas de navegador. El editor visual autenticado y hospedaje privado no están implementados. No hay backend ni multijugador. No añadir recursos protegidos de terceros sin autorización.
-
-## Pruebas
-node tests/engine.test.mjs
-node --check site/app.mjs
+## Estado real
+Los ejemplos de Kanto, Alola, Eevee, Grimer, Mimikyu, Cosmog y sus evoluciones tienen reglas explícitas. Las demás familias se generan con plantillas. Campaña de diez oleadas, infinito con expansión limitada, tres entrenadores, ocho Balls, misiones y gacha, guardado local. Faltan diseño manual por especie, todas las animaciones de formas/ataques únicos, cámara y expansión verdaderamente ilimitadas, validación de balance integral, pruebas de navegador y editor privado completo. No afirmar que se terminó la totalidad del juego sin estas comprobaciones.

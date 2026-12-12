@@ -19,10 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check site/app.mjs && node tests/engine.test.mjs
+      - run: node --check site/app.mjs && node --check site/graphics.mjs && node tests/engine.test.mjs
+      - name: Importar catálogo y preparar distribución
+        run: node tools/import-catalog.mjs
+      - name: Verificar distribución
+        run: BALANCE_PATH=dist/balance.json node tests/engine.test.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
       - uses: actions/deploy-pages@v4
         id: deployment
