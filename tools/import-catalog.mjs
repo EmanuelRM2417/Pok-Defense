@@ -52,6 +52,7 @@ function buildCatalog(curated,tables,overrides={}){
  for(const [id,d] of Object.entries(c.mons)){const old=all[id],cur={...old,...d,generated:false};if(old?.megas?.length)cur.megas=old.megas;all[id]=cur}
  for(const d of Object.values(all)){if(d.megas?.length){if(d.mega){const existing=d.megas.findIndex(m=>m.spriteDex===d.mega.spriteDex);if(existing>=0)d.megas[existing]=d.mega;else d.megas.push(d.mega)}d.mega=d.megas[0]}else if(d.mega)d.megas=[d.mega]}
  for(const id of ["farfetchd","luvdisc","pyukumuku","unown","chatot","stunfisk","dedenne","pincurchin","squawkabilly"]){if(all[id]){delete all[id].next;delete all[id].evo}}
+ if(all.hydreigon)all.hydreigon.supers=[...new Set(['dracometeor',...all.hydreigon.supers])];
  c.mons=all;c.regions=regions;c.pool=[...new Set([...Object.values(regions).flat(),...Object.values(all).filter(d=>d.stage===0||d.staticForm||d.legend&&!d.next).map(d=>d.id),...curated.pool])].filter(id=>all[id]);
  // Advanced forms are available by evolving; the catalogue includes all species.
  c.dexCount=speciesById.size;

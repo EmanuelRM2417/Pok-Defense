@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.4.0",
   "mons": {
     "bulbasaur": {
       "id": "bulbasaur",
@@ -290,7 +290,8 @@
       "supers": [
         "arrow"
       ],
-      "dex": 724
+      "dex": 724,
+      "basicTarget": "far"
     },
     "litten": {
       "id": "litten",
@@ -382,7 +383,8 @@
         "brionne"
       ],
       "evo": 30,
-      "dex": 728
+      "dex": 728,
+      "basicTarget": "random"
     },
     "brionne": {
       "id": "brionne",
@@ -405,7 +407,8 @@
         "primarina"
       ],
       "evo": 45,
-      "dex": 729
+      "dex": 729,
+      "basicTarget": "random"
     },
     "primarina": {
       "id": "primarina",
@@ -426,7 +429,8 @@
         "bubble"
       ],
       "aura": 8,
-      "dex": 730
+      "dex": 730,
+      "basicTarget": "random"
     },
     "farfetchd": {
       "id": "farfetchd",
@@ -837,7 +841,8 @@
       "kind": "sleep",
       "damage": 0,
       "radius": 0,
-      "duration": 5
+      "duration": 5,
+      "target": "high"
     },
     "seed": {
       "name": "Drenadoras",
@@ -982,6 +987,17 @@
       "damage": 340,
       "radius": 0,
       "duration": 0
+    },
+    "dracometeor": {
+      "name": "Meteoro Draco",
+      "cd": 40,
+      "type": "dragon",
+      "kind": "meteor",
+      "damage": 340,
+      "radius": 2.2,
+      "duration": 0,
+      "range": 6,
+      "target": "group"
     }
   },
   "balls": {
@@ -994,7 +1010,8 @@
       "hp": 1,
       "interval": 1,
       "regen": 0,
-      "evo": 1
+      "evo": 1,
+      "sprite": "poke-ball"
     },
     "heal": {
       "name": "Sana Ball",
@@ -1005,7 +1022,8 @@
       "hp": 1,
       "interval": 1,
       "regen": 0.02,
-      "evo": 1
+      "evo": 1,
+      "sprite": "heal-ball"
     },
     "dusk": {
       "name": "Ocaso Ball",
@@ -1016,7 +1034,8 @@
       "hp": 1,
       "interval": 1,
       "regen": 0,
-      "evo": 1
+      "evo": 1,
+      "sprite": "dusk-ball"
     },
     "master": {
       "name": "Master Ball",
@@ -1027,7 +1046,8 @@
       "hp": 1,
       "interval": 1,
       "regen": 0,
-      "evo": 1
+      "evo": 1,
+      "sprite": "master-ball"
     },
     "quick": {
       "name": "Veloz Ball",
@@ -1038,7 +1058,8 @@
       "hp": 1,
       "interval": 0.8,
       "regen": 0,
-      "evo": 1
+      "evo": 1,
+      "sprite": "quick-ball"
     },
     "heavy": {
       "name": "Peso Ball",
@@ -1049,7 +1070,8 @@
       "hp": 1.3,
       "interval": 1.15,
       "regen": 0,
-      "evo": 1
+      "evo": 1,
+      "sprite": "heavy-ball"
     },
     "friend": {
       "name": "Amigo Ball",
@@ -1061,7 +1083,8 @@
       "interval": 1,
       "regen": 0,
       "evo": 1,
-      "heal": 1.25
+      "heal": 1.25,
+      "sprite": "friend-ball"
     },
     "fast": {
       "name": "Rapid Ball",
@@ -1072,7 +1095,387 @@
       "hp": 1,
       "interval": 1,
       "regen": 0,
-      "evo": 0.75
+      "evo": 0.75,
+      "sprite": "fast-ball"
+    },
+    "great": {
+      "damage": 1.08,
+      "range": 1,
+      "cd": 1,
+      "hp": 1.08,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Super Ball",
+      "sprite": "great-ball",
+      "desc": "+8% daño · +8% PS"
+    },
+    "ultra": {
+      "damage": 1.15,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1.08,
+      "regen": 0,
+      "evo": 1,
+      "name": "Ultra Ball",
+      "sprite": "ultra-ball",
+      "desc": "+15% daño · +8% intervalo de ataque"
+    },
+    "safari": {
+      "damage": 1,
+      "range": 1.2,
+      "cd": 1,
+      "hp": 0.9,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Safari Ball",
+      "sprite": "safari-ball",
+      "desc": "+20% alcance · -10% PS"
+    },
+    "level": {
+      "damage": 1.05,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 0.85,
+      "name": "Nivel Ball",
+      "sprite": "level-ball",
+      "desc": "-15% tiempo de evolución · +5% daño"
+    },
+    "lure": {
+      "damage": 1,
+      "range": 1.15,
+      "cd": 0.95,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Cebo Ball",
+      "sprite": "lure-ball",
+      "desc": "+15% alcance · -5% recarga de súper"
+    },
+    "moon": {
+      "damage": 1,
+      "range": 1,
+      "cd": 0.85,
+      "hp": 0.9,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Luna Ball",
+      "sprite": "moon-ball",
+      "desc": "-15% recarga de súper · -10% PS"
+    },
+    "love": {
+      "damage": 0.85,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "heal": 1.4,
+      "name": "Amor Ball",
+      "sprite": "love-ball",
+      "desc": "+40% curación · -15% daño"
+    },
+    "sport": {
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 0.9,
+      "interval": 0.87,
+      "regen": 0,
+      "evo": 1,
+      "name": "Competi Ball",
+      "sprite": "sport-ball",
+      "desc": "-13% intervalo de ataque · -10% PS"
+    },
+    "timer": {
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "ramp": 0.3,
+      "name": "Turno Ball",
+      "sprite": "timer-ball",
+      "desc": "Hasta +30% daño en 60s"
+    },
+    "nest": {
+      "damage": 0.9,
+      "range": 1,
+      "cd": 1,
+      "hp": 1.18,
+      "interval": 1,
+      "regen": 0,
+      "evo": 0.9,
+      "name": "Nido Ball",
+      "sprite": "nest-ball",
+      "desc": "+18% PS · -10% tiempo de evolución · -10% daño"
+    },
+    "net": {
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "control": 1.3,
+      "name": "Malla Ball",
+      "sprite": "net-ball",
+      "desc": "+30% duración del control"
+    },
+    "dive": {
+      "damage": 1,
+      "range": 1.1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0.008,
+      "evo": 1,
+      "name": "Buceo Ball",
+      "sprite": "dive-ball",
+      "desc": "+10% alcance · Regenera 0.8% PS/s"
+    },
+    "luxury": {
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "reward": 1.2,
+      "name": "Lujo Ball",
+      "sprite": "luxury-ball",
+      "desc": "+20% recompensa"
+    },
+    "premier": {
+      "damage": 1,
+      "range": 1.15,
+      "cd": 1,
+      "hp": 0.9,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Honor Ball",
+      "sprite": "premier-ball",
+      "desc": "+15% alcance · -10% PS"
+    },
+    "repeat": {
+      "damage": 0.88,
+      "range": 1,
+      "cd": 0.9,
+      "hp": 1,
+      "interval": 0.9,
+      "regen": 0,
+      "evo": 1,
+      "name": "Acopio Ball",
+      "sprite": "repeat-ball",
+      "desc": "-10% intervalo de ataque · -10% recarga de súper · -12% daño"
+    },
+    "cherish": {
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 1.15,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "heal": 1.15,
+      "name": "Gloria Ball",
+      "sprite": "cherish-ball",
+      "desc": "+15% PS · +15% curación"
+    },
+    "park": {
+      "damage": 1,
+      "range": 1.3,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1.15,
+      "regen": 0,
+      "evo": 1,
+      "name": "Parque Ball",
+      "sprite": "park-ball",
+      "desc": "+30% alcance · +15% intervalo de ataque"
+    },
+    "dream": {
+      "damage": 0.8,
+      "range": 1,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "control": 1.45,
+      "name": "Ensueño Ball",
+      "sprite": "dream-ball",
+      "desc": "+45% duración del control · -20% daño"
+    },
+    "beast": {
+      "damage": 1.3,
+      "range": 1,
+      "cd": 1,
+      "hp": 0.8,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Ente Ball",
+      "sprite": "beast-ball",
+      "desc": "+30% daño · -20% PS"
+    },
+    "strange": {
+      "damage": 1,
+      "range": 1.1,
+      "cd": 0.9,
+      "hp": 0.9,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Extraña Ball",
+      "sprite": "strange-ball",
+      "desc": "+10% alcance · -10% recarga de súper · -10% PS"
+    },
+    "hisui-poke": {
+      "damage": 1,
+      "range": 1.05,
+      "cd": 1,
+      "hp": 1.05,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Poké Ball de Hisui",
+      "sprite": "hisui-poke-ball",
+      "desc": "+5% PS · +5% alcance"
+    },
+    "hisui-great": {
+      "damage": 1.05,
+      "range": 1,
+      "cd": 1,
+      "hp": 1.15,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Super Ball de Hisui",
+      "sprite": "hisui-great-ball",
+      "desc": "+15% PS · +5% daño"
+    },
+    "hisui-ultra": {
+      "damage": 1.18,
+      "range": 0.9,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Ultra Ball de Hisui",
+      "sprite": "hisui-ultra-ball",
+      "desc": "+18% daño · -10% alcance"
+    },
+    "hisui-heavy": {
+      "damage": 1,
+      "range": 0.8,
+      "cd": 1,
+      "hp": 1.4,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Peso Ball de Hisui",
+      "sprite": "hisui-heavy-ball",
+      "desc": "+40% PS · -20% alcance"
+    },
+    "leaden": {
+      "damage": 1,
+      "range": 1,
+      "cd": 1,
+      "hp": 1.5,
+      "interval": 1.3,
+      "regen": 0,
+      "evo": 1,
+      "name": "Plomo Ball",
+      "sprite": "leaden-ball",
+      "desc": "+50% PS · +30% intervalo de ataque"
+    },
+    "gigaton": {
+      "damage": 1,
+      "range": 0.65,
+      "cd": 1,
+      "hp": 1.65,
+      "interval": 1.25,
+      "regen": 0,
+      "evo": 1,
+      "name": "Quintal Ball",
+      "sprite": "gigaton-ball",
+      "desc": "+65% PS · -35% alcance · +25% intervalo de ataque"
+    },
+    "feather": {
+      "damage": 1,
+      "range": 1.25,
+      "cd": 1,
+      "hp": 0.8,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Pluma Ball",
+      "sprite": "feather-ball",
+      "desc": "+25% alcance · -20% PS"
+    },
+    "wing": {
+      "damage": 1,
+      "range": 1.35,
+      "cd": 1,
+      "hp": 0.75,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Ala Ball",
+      "sprite": "wing-ball",
+      "desc": "+35% alcance · -25% PS"
+    },
+    "jet": {
+      "damage": 0.8,
+      "range": 1.45,
+      "cd": 1,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "Aero Ball",
+      "sprite": "jet-ball",
+      "desc": "+45% alcance · -20% daño"
+    },
+    "origin": {
+      "damage": 1,
+      "range": 1,
+      "cd": 0.9,
+      "hp": 1,
+      "interval": 1,
+      "regen": 0,
+      "evo": 0.9,
+      "heal": 1.1,
+      "name": "Origen Ball",
+      "sprite": "origin-ball",
+      "desc": "-10% tiempo de evolución · -10% recarga de súper · +10% curación"
+    },
+    "gs": {
+      "damage": 1.06,
+      "range": 1.06,
+      "cd": 0.94,
+      "hp": 1.06,
+      "interval": 1,
+      "regen": 0,
+      "evo": 1,
+      "name": "GS Ball",
+      "sprite": "gs-ball",
+      "desc": "+6% daño · +6% alcance · +6% PS · -6% recarga de súper"
     }
   },
   "enemies": {
@@ -1236,26 +1639,1043 @@
     }
   },
   "trainers": {
-    "red": {
-      "name": "Rojo",
+    "brock": {
+      "name": "Brock",
+      "region": "Kanto",
       "desc": "+20% PS",
       "hp": 1.2,
       "damage": 1,
-      "leech": 0
-    },
-    "cynthia": {
-      "name": "Cynthia",
-      "desc": "+25% daño",
-      "hp": 1,
-      "damage": 1.25,
-      "leech": 0
+      "leech": 0,
+      "scale": 0.7,
+      "waves": 5,
+      "pool": [
+        "geodude",
+        "onix"
+      ]
     },
     "misty": {
       "name": "Misty",
-      "desc": "Absorbe 20% del daño infligido",
+      "region": "Kanto",
+      "desc": "Robo de PS 20%",
       "hp": 1,
       "damage": 1,
-      "leech": 0.2
+      "leech": 0.2,
+      "scale": 0.712,
+      "waves": 5,
+      "pool": [
+        "psyduck",
+        "staryu"
+      ]
+    },
+    "surge": {
+      "name": "Lt. Surge",
+      "region": "Kanto",
+      "desc": "+20% velocidad",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "speed": 1.2,
+      "scale": 0.724,
+      "waves": 5,
+      "pool": [
+        "pikachu",
+        "magnemite"
+      ]
+    },
+    "erika": {
+      "name": "Erika",
+      "region": "Kanto",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 0.736,
+      "waves": 5,
+      "pool": [
+        "oddish",
+        "bellsprout"
+      ]
+    },
+    "koga": {
+      "name": "Koga",
+      "region": "Kanto",
+      "desc": "−20% recarga de súper",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "special": 0.8,
+      "scale": 0.748,
+      "waves": 5,
+      "pool": [
+        "koffing",
+        "grimer"
+      ]
+    },
+    "sabrina": {
+      "name": "Sabrina",
+      "region": "Kanto",
+      "desc": "−20% recarga de súper",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "special": 0.8,
+      "scale": 0.76,
+      "waves": 5,
+      "pool": [
+        "abra",
+        "drowzee"
+      ]
+    },
+    "blaine": {
+      "name": "Blaine",
+      "region": "Kanto",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 0.772,
+      "waves": 5,
+      "pool": [
+        "growlithe",
+        "ponyta"
+      ]
+    },
+    "giovanni": {
+      "name": "Giovanni",
+      "region": "Kanto",
+      "desc": "−20% intervalo de ataque",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "interval": 0.8,
+      "scale": 0.7839999999999999,
+      "waves": 5,
+      "pool": [
+        "rhyhorn",
+        "diglett"
+      ]
+    },
+    "blue": {
+      "name": "Azul",
+      "region": "Kanto",
+      "desc": "+3 enemigos por oleada",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "extra": 3,
+      "scale": 0.7959999999999999,
+      "waves": 7,
+      "pool": [
+        "pidgeotto",
+        "kadabra"
+      ]
+    },
+    "lance": {
+      "name": "Lance",
+      "region": "Kanto",
+      "desc": "+20% velocidad",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "speed": 1.2,
+      "scale": 0.8079999999999999,
+      "waves": 7,
+      "pool": [
+        "dratini",
+        "dragonair"
+      ]
+    },
+    "red": {
+      "name": "Rojo",
+      "region": "Kanto",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 0.82,
+      "waves": 7,
+      "pool": [
+        "pikachu",
+        "charizard",
+        "venusaur",
+        "blastoise"
+      ]
+    },
+    "falkner": {
+      "name": "Pegaso",
+      "region": "Johto",
+      "desc": "+20% velocidad",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "speed": 1.2,
+      "scale": 0.832,
+      "waves": 7,
+      "pool": [
+        "hoothoot",
+        "pidgey"
+      ]
+    },
+    "bugsy": {
+      "name": "Antón",
+      "region": "Johto",
+      "desc": "+3 enemigos por oleada",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "extra": 3,
+      "scale": 0.844,
+      "waves": 7,
+      "pool": [
+        "spinarak",
+        "scyther"
+      ]
+    },
+    "whitney": {
+      "name": "Blanca",
+      "region": "Johto",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 0.856,
+      "waves": 7,
+      "pool": [
+        "miltank",
+        "clefairy"
+      ]
+    },
+    "morty": {
+      "name": "Morti",
+      "region": "Johto",
+      "desc": "−20% recarga de súper",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "special": 0.8,
+      "scale": 0.868,
+      "waves": 7,
+      "pool": [
+        "gastly",
+        "haunter"
+      ]
+    },
+    "jasmine": {
+      "name": "Yasmina",
+      "region": "Johto",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 0.8799999999999999,
+      "waves": 7,
+      "pool": [
+        "magnemite",
+        "steelix"
+      ]
+    },
+    "clair": {
+      "name": "Débora",
+      "region": "Johto",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 0.8919999999999999,
+      "waves": 7,
+      "pool": [
+        "dratini",
+        "kingdra"
+      ]
+    },
+    "roxanne": {
+      "name": "Petra",
+      "region": "Hoenn",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 0.9039999999999999,
+      "waves": 7,
+      "pool": [
+        "nosepass",
+        "geodude"
+      ]
+    },
+    "brawly": {
+      "name": "Marcial",
+      "region": "Hoenn",
+      "desc": "−20% intervalo de ataque",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "interval": 0.8,
+      "scale": 0.9159999999999999,
+      "waves": 7,
+      "pool": [
+        "makuhita",
+        "machop"
+      ]
+    },
+    "wattson": {
+      "name": "Erico",
+      "region": "Hoenn",
+      "desc": "+20% velocidad",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "speed": 1.2,
+      "scale": 0.9279999999999999,
+      "waves": 7,
+      "pool": [
+        "electrike",
+        "voltorb"
+      ]
+    },
+    "flannery": {
+      "name": "Candela",
+      "region": "Hoenn",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 0.94,
+      "waves": 7,
+      "pool": [
+        "slugma",
+        "torkoal"
+      ]
+    },
+    "norman": {
+      "name": "Norman",
+      "region": "Hoenn",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 0.952,
+      "waves": 7,
+      "pool": [
+        "slakoth",
+        "vigoroth"
+      ]
+    },
+    "winona": {
+      "name": "Alana",
+      "region": "Hoenn",
+      "desc": "+20% velocidad",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "speed": 1.2,
+      "scale": 0.964,
+      "waves": 7,
+      "pool": [
+        "swablu",
+        "skarmory"
+      ]
+    },
+    "wallace": {
+      "name": "Plubio",
+      "region": "Hoenn",
+      "desc": "Robo de PS 20%",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0.2,
+      "scale": 0.976,
+      "waves": 7,
+      "pool": [
+        "luvdisc",
+        "sealeo"
+      ]
+    },
+    "steven": {
+      "name": "Máximo",
+      "region": "Hoenn",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 0.988,
+      "waves": 7,
+      "pool": [
+        "beldum",
+        "metang"
+      ]
+    },
+    "roark": {
+      "name": "Roco",
+      "region": "Sinnoh",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 1,
+      "waves": 7,
+      "pool": [
+        "cranidos",
+        "geodude"
+      ]
+    },
+    "gardenia": {
+      "name": "Gardenia",
+      "region": "Sinnoh",
+      "desc": "+3 enemigos por oleada",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "extra": 3,
+      "scale": 1.012,
+      "waves": 7,
+      "pool": [
+        "budew",
+        "cherubi"
+      ]
+    },
+    "maylene": {
+      "name": "Brega",
+      "region": "Sinnoh",
+      "desc": "−20% intervalo de ataque",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "interval": 0.8,
+      "scale": 1.024,
+      "waves": 7,
+      "pool": [
+        "riolu",
+        "meditite"
+      ]
+    },
+    "wake": {
+      "name": "Mananti",
+      "region": "Sinnoh",
+      "desc": "Robo de PS 20%",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0.2,
+      "scale": 1.036,
+      "waves": 7,
+      "pool": [
+        "buizel",
+        "wooper"
+      ]
+    },
+    "fantina": {
+      "name": "Fantina",
+      "region": "Sinnoh",
+      "desc": "−20% recarga de súper",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "special": 0.8,
+      "scale": 1.048,
+      "waves": 7,
+      "pool": [
+        "drifloon",
+        "misdreavus"
+      ]
+    },
+    "candice": {
+      "name": "Inverna",
+      "region": "Sinnoh",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 1.06,
+      "waves": 7,
+      "pool": [
+        "snover",
+        "sneasel"
+      ]
+    },
+    "volkner": {
+      "name": "Lectro",
+      "region": "Sinnoh",
+      "desc": "+20% velocidad",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "speed": 1.2,
+      "scale": 1.072,
+      "waves": 7,
+      "pool": [
+        "shinx",
+        "luxio"
+      ]
+    },
+    "cynthia": {
+      "name": "Cynthia",
+      "region": "Sinnoh",
+      "desc": "+25% daño",
+      "hp": 1,
+      "damage": 1.25,
+      "leech": 0,
+      "scale": 1.084,
+      "waves": 10,
+      "pool": [
+        "gible",
+        "gabite",
+        "spiritomb"
+      ]
+    },
+    "cheren": {
+      "name": "Cheren",
+      "region": "Teselia",
+      "desc": "+3 enemigos por oleada",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "extra": 3,
+      "scale": 1.096,
+      "waves": 10,
+      "pool": [
+        "patrat",
+        "lillipup"
+      ]
+    },
+    "elesa": {
+      "name": "Camila",
+      "region": "Teselia",
+      "desc": "+20% velocidad",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "speed": 1.2,
+      "scale": 1.108,
+      "waves": 10,
+      "pool": [
+        "blitzle",
+        "emolga"
+      ]
+    },
+    "clay": {
+      "name": "Yakón",
+      "region": "Teselia",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 1.1199999999999999,
+      "waves": 10,
+      "pool": [
+        "sandile",
+        "drilbur"
+      ]
+    },
+    "skyla": {
+      "name": "Gerania",
+      "region": "Teselia",
+      "desc": "+20% velocidad",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "speed": 1.2,
+      "scale": 1.132,
+      "waves": 10,
+      "pool": [
+        "ducklett",
+        "woobat"
+      ]
+    },
+    "drayden": {
+      "name": "Lirio",
+      "region": "Teselia",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 1.144,
+      "waves": 10,
+      "pool": [
+        "axew",
+        "fraxure"
+      ]
+    },
+    "iris": {
+      "name": "Iris",
+      "region": "Teselia",
+      "desc": "+3 enemigos por oleada",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "extra": 3,
+      "scale": 1.156,
+      "waves": 10,
+      "pool": [
+        "deino",
+        "zweilous"
+      ]
+    },
+    "n": {
+      "name": "N",
+      "region": "Teselia",
+      "desc": "Robo de PS 20%",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0.2,
+      "scale": 1.168,
+      "waves": 10,
+      "pool": [
+        "zorua",
+        "purrloin"
+      ]
+    },
+    "ghetsis": {
+      "name": "Ghechis",
+      "region": "Teselia",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 1.18,
+      "waves": 10,
+      "pool": [
+        "zweilous",
+        "bisharp"
+      ]
+    },
+    "viola": {
+      "name": "Violeta",
+      "region": "Kalos",
+      "desc": "+3 enemigos por oleada",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "extra": 3,
+      "scale": 1.192,
+      "waves": 10,
+      "pool": [
+        "scatterbug",
+        "vivillon"
+      ]
+    },
+    "korrina": {
+      "name": "Corelia",
+      "region": "Kalos",
+      "desc": "−20% intervalo de ataque",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "interval": 0.8,
+      "scale": 1.204,
+      "waves": 10,
+      "pool": [
+        "mienfoo",
+        "riolu"
+      ]
+    },
+    "clemont": {
+      "name": "Lem",
+      "region": "Kalos",
+      "desc": "−20% recarga de súper",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "special": 0.8,
+      "scale": 1.216,
+      "waves": 10,
+      "pool": [
+        "helioptile",
+        "dedenne"
+      ]
+    },
+    "valerie": {
+      "name": "Valeria",
+      "region": "Kalos",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 1.228,
+      "waves": 10,
+      "pool": [
+        "spritzee",
+        "swirlix"
+      ]
+    },
+    "olympia": {
+      "name": "Ástrid",
+      "region": "Kalos",
+      "desc": "−20% recarga de súper",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "special": 0.8,
+      "scale": 1.24,
+      "waves": 10,
+      "pool": [
+        "espurr",
+        "sigilyph"
+      ]
+    },
+    "diantha": {
+      "name": "Dianta",
+      "region": "Kalos",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 1.252,
+      "waves": 10,
+      "pool": [
+        "ralts",
+        "kirlia"
+      ]
+    },
+    "hala": {
+      "name": "Kaudan",
+      "region": "Alola",
+      "desc": "−20% intervalo de ataque",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "interval": 0.8,
+      "scale": 1.264,
+      "waves": 10,
+      "pool": [
+        "makuhita",
+        "crabrawler"
+      ]
+    },
+    "olivia": {
+      "name": "Mayla",
+      "region": "Alola",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 1.276,
+      "waves": 10,
+      "pool": [
+        "rockruff",
+        "nosepass"
+      ]
+    },
+    "nanu": {
+      "name": "Denio",
+      "region": "Alola",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 1.2879999999999998,
+      "waves": 10,
+      "pool": [
+        "meowth",
+        "sableye"
+      ]
+    },
+    "hapu": {
+      "name": "Hela",
+      "region": "Alola",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 1.2999999999999998,
+      "waves": 10,
+      "pool": [
+        "mudbray",
+        "trapinch"
+      ]
+    },
+    "lusamine": {
+      "name": "Samina",
+      "region": "Alola",
+      "desc": "−20% recarga de súper",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "special": 0.8,
+      "scale": 1.3119999999999998,
+      "waves": 10,
+      "pool": [
+        "poipole",
+        "pheromosa"
+      ]
+    },
+    "kukui": {
+      "name": "Kukui",
+      "region": "Alola",
+      "desc": "+3 enemigos por oleada",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "extra": 3,
+      "scale": 1.3239999999999998,
+      "waves": 10,
+      "pool": [
+        "rockruff",
+        "litten",
+        "rowlet"
+      ]
+    },
+    "milo": {
+      "name": "Percy",
+      "region": "Galar",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 1.3359999999999999,
+      "waves": 10,
+      "pool": [
+        "gossifleur",
+        "applin"
+      ]
+    },
+    "nessa": {
+      "name": "Cathy",
+      "region": "Galar",
+      "desc": "Robo de PS 20%",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0.2,
+      "scale": 1.3479999999999999,
+      "waves": 10,
+      "pool": [
+        "chewtle",
+        "arrokuda"
+      ]
+    },
+    "kabu": {
+      "name": "Kabu",
+      "region": "Galar",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 1.3599999999999999,
+      "waves": 10,
+      "pool": [
+        "sizzlipede",
+        "vulpix"
+      ]
+    },
+    "bea": {
+      "name": "Judith",
+      "region": "Galar",
+      "desc": "−20% intervalo de ataque",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "interval": 0.8,
+      "scale": 1.3719999999999999,
+      "waves": 10,
+      "pool": [
+        "clobbopus",
+        "falinks"
+      ]
+    },
+    "allister": {
+      "name": "Alistair",
+      "region": "Galar",
+      "desc": "−20% recarga de súper",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "special": 0.8,
+      "scale": 1.384,
+      "waves": 10,
+      "pool": [
+        "yamask",
+        "sinistea"
+      ]
+    },
+    "raihan": {
+      "name": "Roy",
+      "region": "Galar",
+      "desc": "+20% velocidad",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "speed": 1.2,
+      "scale": 1.396,
+      "waves": 10,
+      "pool": [
+        "duraludon",
+        "trapinch"
+      ]
+    },
+    "leon": {
+      "name": "Lionel",
+      "region": "Galar",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 1.408,
+      "waves": 10,
+      "pool": [
+        "charmeleon",
+        "dreepy"
+      ]
+    },
+    "katy": {
+      "name": "Araceli",
+      "region": "Paldea",
+      "desc": "+3 enemigos por oleada",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "extra": 3,
+      "scale": 1.42,
+      "waves": 10,
+      "pool": [
+        "tarountula",
+        "nymble"
+      ]
+    },
+    "brassius": {
+      "name": "Brais",
+      "region": "Paldea",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 1.432,
+      "waves": 10,
+      "pool": [
+        "smoliv",
+        "petilil"
+      ]
+    },
+    "iono": {
+      "name": "e-Nigma",
+      "region": "Paldea",
+      "desc": "+20% velocidad",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "speed": 1.2,
+      "scale": 1.444,
+      "waves": 10,
+      "pool": [
+        "tadbulb",
+        "wattrel"
+      ]
+    },
+    "kofu": {
+      "name": "Fuco",
+      "region": "Paldea",
+      "desc": "Robo de PS 20%",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0.2,
+      "scale": 1.456,
+      "waves": 10,
+      "pool": [
+        "veluza",
+        "wiglett"
+      ]
+    },
+    "larry": {
+      "name": "Laureano",
+      "region": "Paldea",
+      "desc": "−20% intervalo de ataque",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "interval": 0.8,
+      "scale": 1.468,
+      "waves": 10,
+      "pool": [
+        "lechonk",
+        "dudunsparce"
+      ]
+    },
+    "ryme": {
+      "name": "Lima",
+      "region": "Paldea",
+      "desc": "−20% recarga de súper",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "special": 0.8,
+      "scale": 1.48,
+      "waves": 10,
+      "pool": [
+        "greavard",
+        "mimikyu"
+      ]
+    },
+    "tulip": {
+      "name": "Tuli",
+      "region": "Paldea",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 1.492,
+      "waves": 10,
+      "pool": [
+        "flittle",
+        "girafarig"
+      ]
+    },
+    "grusha": {
+      "name": "Grusha",
+      "region": "Paldea",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 1.504,
+      "waves": 10,
+      "pool": [
+        "cetoddle",
+        "snom"
+      ]
+    },
+    "geeta": {
+      "name": "Ságita",
+      "region": "Paldea",
+      "desc": "+20% PS",
+      "hp": 1.2,
+      "damage": 1,
+      "leech": 0,
+      "scale": 1.516,
+      "waves": 10,
+      "pool": [
+        "glimmet",
+        "glimmora"
+      ]
+    },
+    "nemona": {
+      "name": "Mencía",
+      "region": "Paldea",
+      "desc": "−20% intervalo de ataque",
+      "hp": 1,
+      "damage": 1,
+      "leech": 0,
+      "interval": 0.8,
+      "scale": 1.528,
+      "waves": 10,
+      "pool": [
+        "pawmi",
+        "pawmo"
+      ]
+    },
+    "hoopa": {
+      "name": "Hoopa",
+      "region": "Ultraespacio",
+      "desc": "+20% daño",
+      "hp": 1,
+      "damage": 1.2,
+      "leech": 0,
+      "scale": 1.54,
+      "waves": 10,
+      "pool": [
+        "poipole",
+        "buzzwole",
+        "xurkitree",
+        "pheromosa",
+        "guzzlord",
+        "solgaleo",
+        "lunala"
+      ]
     }
   },
   "chart": {
@@ -1554,5 +2974,78 @@
     "maxCities": 5,
     "gachaCost": 4,
     "catalogPageSize": 36
-  }
+  },
+  "campaign": [
+    "brock",
+    "misty",
+    "surge",
+    "erika",
+    "koga",
+    "sabrina",
+    "blaine",
+    "giovanni",
+    "blue",
+    "lance",
+    "red",
+    "falkner",
+    "bugsy",
+    "whitney",
+    "morty",
+    "jasmine",
+    "clair",
+    "roxanne",
+    "brawly",
+    "wattson",
+    "flannery",
+    "norman",
+    "winona",
+    "wallace",
+    "steven",
+    "roark",
+    "gardenia",
+    "maylene",
+    "wake",
+    "fantina",
+    "candice",
+    "volkner",
+    "cynthia",
+    "cheren",
+    "elesa",
+    "clay",
+    "skyla",
+    "drayden",
+    "iris",
+    "n",
+    "ghetsis",
+    "viola",
+    "korrina",
+    "clemont",
+    "valerie",
+    "olympia",
+    "diantha",
+    "hala",
+    "olivia",
+    "nanu",
+    "hapu",
+    "lusamine",
+    "kukui",
+    "milo",
+    "nessa",
+    "kabu",
+    "bea",
+    "allister",
+    "raihan",
+    "leon",
+    "katy",
+    "brassius",
+    "iono",
+    "kofu",
+    "larry",
+    "ryme",
+    "tulip",
+    "grusha",
+    "geeta",
+    "nemona",
+    "hoopa"
+  ]
 }
