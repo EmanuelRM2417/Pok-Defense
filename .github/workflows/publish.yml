@@ -24,6 +24,11 @@ jobs:
         run: node tools/import-catalog.mjs
       - name: Verificar distribución
         run: BALANCE_PATH=dist/balance.json node tests/engine.test.mjs
+      - name: Prueba de navegador
+        run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+          node tests/browser.test.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

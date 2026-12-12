@@ -19,7 +19,57 @@ const palettes={fuego:["#fff2a1","#ffb22e","#e24b22","#9b281c"],agua:["#f0fcff",
 const fxCache=new Map();
 function effectSheet(type,kind){const key=type+"/"+kind;if(fxCache.has(key))return fxCache.get(key);const sheet=document.createElement("canvas");sheet.width=32*8;sheet.height=32;let g=sheet.getContext("2d");const p=palettes[type]||palettes.normal;function px(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)}
 for(let f=0;f<8;f++){g.save();g.translate(f*32,0);let k=f/7,r=3+Math.round(k*10);if(kind==="projectile"){if(type==="fuego"){for(let j=0;j<5;j++){const a=j*1.26+f*.7;px(13+Math.cos(a)*5,13+Math.sin(a)*5,5,7,p[2]);px(14+Math.cos(a)*3,14+Math.sin(a)*3,3,4,p[1])}px(14,13,5,6,p[0])}else if(type==="agua"){g.fillStyle=p[3];g.beginPath();g.arc(16,16,7,0,Math.PI*2);g.fill();g.fillStyle=p[1];g.beginPath();g.arc(16,16,6,0,Math.PI*2);g.fill();px(12,12,3,3,p[0]);px(18,19,3,2,p[2])}else if(type==="electrico"){g.fillStyle=p[1];g.beginPath();g.moveTo(18,5);g.lineTo(9,17);g.lineTo(16,17);g.lineTo(12,27);g.lineTo(25,13);g.lineTo(18,13);g.closePath();g.fill();px(15,14,4,3,p[0])}else if(type==="planta"){g.fillStyle=p[2];g.beginPath();g.ellipse(16,16,9,4,Math.PI/5,0,Math.PI*2);g.fill();g.strokeStyle=p[0];g.beginPath();g.moveTo(10,13);g.lineTo(21,19);g.stroke()}else{for(let j=0;j<8;j++){const a=j*Math.PI/4+f*.45;px(15+Math.cos(a)*6,15+Math.sin(a)*6,3,3,p[2])}px(12,12,9,9,p[1]);px(14,14,4,4,p[0])}}else{for(let j=0;j<10;j++){const a=j*Math.PI/5+f*.11;let x=15+Math.cos(a)*r,y=15+Math.sin(a)*r;px(x,y,Math.max(1,4-Math.floor(f/3)),Math.max(1,4-Math.floor(f/3)),p[j%3]);if(f<5)px(15+Math.cos(a)*(r*.45),15+Math.sin(a)*(r*.45),3,3,p[1])}if(f<4){px(13,9,6,14,p[2]);px(9,13,14,6,p[1]);px(13,13,6,6,p[0])}}g.restore()}fxCache.set(key,sheet);return sheet}
-function fx(c,e,tile){const x=(e.x+.5)*tile,y=(e.y+.5)*tile,tx=(e.x2+.5)*tile,ty=(e.y2+.5)*tile;const age=1-Math.max(0,Math.min(1,e.ttl/(e.duration||.55))),f=Math.min(7,Math.floor(age*8));let a=effectSheet(e.type,"projectile"),b=effectSheet(e.type,"impact");let k=Math.min(1,age*1.7),size=e.super?48:29;c.save();c.imageSmoothingEnabled=false;if(age<.7){const px=x+(tx-x)*k,py=y+(ty-y)*k;c.translate(Math.round(px),Math.round(py));c.rotate(Math.atan2(ty-y,tx-x));c.drawImage(a,f*32,0,32,32,-size/2,-size/2,size,size);c.restore()}else{c.restore();c.drawImage(b,f*32,0,32,32,Math.round(tx-size),Math.round(ty-size),size*2,size*2)}}
-function portal(c,x,y,t){let g=c.createRadialGradient(x,y,2,x,y,20);g.addColorStop(0,"#110c2b");g.addColorStop(.7,"#6033a7");g.addColorStop(1,"#23154100");c.fillStyle=g;c.fillRect(x-22,y-22,44,44);for(let j=0;j<15;j++){let a=j*Math.PI*2/15+t*2,r=15+2*Math.sin(t*4+j);c.fillStyle=j%3===0?"#f2cf78":j%3===1?"#b97aee":"#6b3cae";c.fillRect(Math.round(x+Math.cos(a)*r)-2,Math.round(y+Math.sin(a)*r)-2,5,5)}}
-return{sprite,icon,fx,portal,dir,entry,failures,pending}
+function fx(c,e,tile){if(pmdFx(c,e,tile))return;const x=(e.x+.5)*tile,y=(e.y+.5)*tile,tx=(e.x2+.5)*tile,ty=(e.y2+.5)*tile;const age=1-Math.max(0,Math.min(1,e.ttl/(e.duration||.55))),f=Math.min(7,Math.floor(age*8));let a=effectSheet(e.type,"projectile"),b=effectSheet(e.type,"impact");let k=Math.min(1,age*1.7),size=e.super?48:29;c.save();c.imageSmoothingEnabled=false;if(age<.7){const px=x+(tx-x)*k,py=y+(ty-y)*k;c.translate(Math.round(px),Math.round(py));c.rotate(Math.atan2(ty-y,tx-x));c.drawImage(a,f*32,0,32,32,-size/2,-size/2,size,size);c.restore()}else{c.restore();c.drawImage(b,f*32,0,32,32,Math.round(tx-size),Math.round(ty-size),size*2,size*2)}}
+function portal(c,x,y,t){if(object(c,"Portal.6.png",x,y,t*.8,58))return;let g=c.createRadialGradient(x,y,2,x,y,20);g.addColorStop(0,"#110c2b");g.addColorStop(.7,"#6033a7");g.addColorStop(1,"#23154100");c.fillStyle=g;c.fillRect(x-22,y-22,44,44);for(let j=0;j<15;j++){let a=j*Math.PI*2/15+t*2,r=15+2*Math.sin(t*4+j);c.fillStyle=j%3===0?"#f2cf78":j%3===1?"#b97aee":"#6b3cae";c.fillRect(Math.round(x+Math.cos(a)*r)-2,Math.round(y+Math.sin(a)*r)-2,5,5)}}
+
+const assetRoot="https://raw.githubusercontent.com/PMDCollab/RawAsset/master/";
+const typeFx={normal:["Barrage.None.png","Beat_Up.None.png"],fuego:["Blast_Seed.None.png","Blast_Burn.None.png"],agua:["Bubbles_Blue.None.png","Aqua_Tail_Splash.None.png"],planta:["Bullet_Seed_Seed.None.png","Absorb.None.png"],electrico:["Charge_Beam_Shot.Dir8.png","Charge_Beam_Hit.None.png"],hielo:["Aurora_Beam_Custom.Dir8.png","Avalanche_Hit.None.png"],veneno:["Acid_Purple.None.png","Acid_Pink.None.png"],fantasma:["Circle_Purple_Out.None.png","Assurance_Hit.None.png"],psiquico:["Circle_Pink_Out.None.png","Captivate_Sparkles.None.png"],volador:["Air_Slash_Particle.Flip.png","Air_Slash_Slash.None.png"],lucha:["Aura_Sphere.None.png","Arm_Thrust.None.png"],tierra:["Bonemarang.Flip.png","Bonemarang_Hit.None.png"],roca:["Ancient_Power_Front.None.png","Avalanche_Hit.None.png"],bicho:["Attack_Order_Bee.Dir5.png","Bug_Buzz.None.png"],dragon:["Aura_Sphere_Shot.Dir8.png","Ancient_Power_Back.None.png"],siniestro:["Assurance_Start.None.png","Assurance_Hit.None.png"],acero:["Bullet_Punch.None.png","Charge_Beam_Glow.None.png"],hada:["Captivate_Heart.None.png","Captivate_Sparkles.None.png"]};
+const moveFx={
+ root:["Bullet_Seed_Seed.None.png","Absorb.None.png"],sleep:["Captivate_Sparkle.None.png","Circle_Purple_Out.None.png"],
+ seed:["Bullet_Seed_Seed.None.png","Absorb.None.png"],fire:["Blast_Seed.None.png","Blast_Burn.None.png"],
+ cannon:["Bubbles_Blue.None.png","Aqua_Tail_Splash.None.png"],wave:["Aqua_Tail_Wave.None.png","Brine_Splashes.None.png"],
+ arrow:["Arrow_Shot.Dir2.png","Assurance_Hit.None.png"],pierce:["Arrow_Shot.Dir2.png","Assurance_Hit.None.png"],
+ claw:["Bite.Dir8.png","Assurance_Hit.None.png"],heal:["Captivate_Heart.None.png","Circle_Green_Out.None.png"],
+ bubble:["Bubbles_Blue.None.png","Bubble_Pop_Blue.None.png"],bubbles:["Bubbles_Blue.None.png","Bubble_Pop_Blue.None.png"],bubbles3:["Bubbles_Blue.None.png","Bubble_Pop_Blue.None.png"],
+ toxic:["Acid_Purple.None.png","Acid_Purple.None.png"],poisonSplash:["Acid_Purple.None.png","Acid_Purple.None.png"],poisonZone:["Acid_Purple.None.png","Acid_Purple.None.png"],
+ shadow:["Circle_Purple_Out.None.png","Assurance_Hit.None.png"],swift:["Barrage.None.png","Captivate_Sparkles.None.png"],
+ ice:["Aurora_Beam_Custom.Dir8.png","Avalanche_Hit.None.png"],psychic:["Circle_Pink_Out.None.png","Captivate_Sparkles.None.png"],
+ electric:["Charge_Beam_Shot.Dir8.png","Charge_Beam_Hit.None.png"],solar:["Charge_Beam_Shot.Dir8.png","Blast_Burn.None.png"],
+ lunar:["Circle_Purple_Out.None.png","Circle_Purple_Out.None.png"],wind:["Air_Slash_Particle.Flip.png","Air_Slash_Slash.None.png"],
+ quake:["Ancient_Power_Back.None.png","Avalanche_Hit.None.png"],rock:["Ancient_Power_Front.None.png","Avalanche_Hit.None.png"],
+ swarm:["Attack_Order_Bee.Dir5.png","Bug_Buzz.None.png"],dragon:["Aura_Sphere_Shot.Dir8.png","Aura_Sphere.None.png"],
+ fairy:["Captivate_Heart.None.png","Captivate_Sparkles.None.png"],guard:["Circle_Blue_Out.None.png","Aqua_Ring.None.png"],
+ boost:["Circle_Red_Out.None.png","Charge_Up.None.png"],brave:["Brave_Bird.Dir8.png","Brave_Bird_Hit.None.png"],
+ enemySeed:["Bullet_Seed_Seed.None.png","Barrage.None.png"],tailwind:["Air_Slash_Particle.Flip.png","Circle_White_Out.None.png"],
+ evolution:["Circle_Green_Out.None.png","Charge_Up.None.png"],mega:["Circle_Purple_Out.None.png","Charge_Beam_Glow.None.png"]
+};
+// Directional PMD VFX use square frames horizontally and directions vertically.
+// Number suffix specifies frame count; None and Flip contain a single direction.
+function drawAsset(c,folder,file,x,y,age,dirIndex,size,loop=false){
+ const img=loadImage(assetRoot+folder+"/"+file);
+ if(!ready(img))return false;
+ const suffix=file.split(".").at(-2);let rows=1,count=1,w=img.naturalWidth,h=img.naturalHeight,rotation=0,flip=false;
+ if(/^\d+$/.test(suffix)){count=Number(suffix);w=Math.floor(w/count)}
+ else{rows=suffix==="Dir8"?8:suffix==="Dir5"?5:suffix==="Dir2"?2:1;h=Math.floor(h/rows);w=h;count=Math.floor(img.naturalWidth/w)}
+ if(!w||!h||!count||w*count>img.naturalWidth)return false;
+ let row=0;if(suffix==="Dir8")row=dirIndex%8;else if(suffix==="Dir5"){row=dirIndex<=4?dirIndex:8-dirIndex;flip=dirIndex>4}
+ else if(suffix==="Dir2"){row=dirIndex%2;rotation=Math.floor(dirIndex/2)*-Math.PI/2}
+ else if(suffix==="Dir1")rotation=-dirIndex*Math.PI/4;
+ else if(suffix==="Flip")flip=dirIndex>4;
+ const f=Math.min(count-1,Math.max(0,Math.floor((loop?age%1:Math.min(.999,age))*count)));
+ const scale=size/Math.max(w,h),dw=w*scale,dh=h*scale;
+ c.save();c.imageSmoothingEnabled=false;c.translate(Math.round(x),Math.round(y));c.rotate(rotation);if(flip)c.scale(-1,1);c.drawImage(img,f*w,row*h,w,h,-dw/2,-dh/2,dw,dh);c.restore();return true
+}
+function object(c,file,x,y,age,size){return drawAsset(c,"Object",file,x,y,age,0,size,true)}
+const ballFiles={poke:"poke-ball",heal:"heal-ball",dusk:"dusk-ball",master:"master-ball",quick:"quick-ball",heavy:"heavy-ball",friend:"friend-ball",fast:"fast-ball"};
+function ball(c,id,x,y){const img=loadImage("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/"+(ballFiles[id]||"poke-ball")+".png");if(!ready(img))return false;c.imageSmoothingEnabled=false;c.drawImage(img,Math.round(x-18),Math.round(y-18),36,36);return true}
+function pmdFx(c,e,tile){
+ const m=moveFx[e.move]||typeFx[e.type]||typeFx.normal,x=(e.x+.5)*tile,y=(e.y+.5)*tile,tx=(e.x2+.5)*tile,ty=(e.y2+.5)*tile;
+ const age=Math.max(0,Math.min(.999,1-e.ttl/(e.duration||.55))),k=Math.min(1,age*1.7),direction=dir(tx-x,ty-y);
+ const size=e.super?62:36,impact=age>=.62;
+ return drawAsset(c,"Particle",m[impact?1:0],impact?tx:x+(tx-x)*k,impact?ty:y+(ty-y)*k,impact?(age-.62)/.38:age/.62,direction,impact?size*1.15:size);
+}
+function zoneSprite(c,z,tile,time){const x=(z.x+.5)*tile,y=(z.y+.5)*tile,asset=z.kind==="burn"?"Blast_Burn.None.png":z.kind==="poison"?"Acid_Purple.None.png":z.kind==="drain"?"Absorb.None.png":(typeFx[z.type]||typeFx.normal)[1];const count=Math.max(3,Math.ceil(z.radius*5));for(let i=0;i<count;i++){let a=i*Math.PI*2/count,r=z.radius*tile*.6;drawAsset(c,"Particle",asset,x+Math.cos(a)*r,y+Math.sin(a)*r,(time*.7+i*.19)%1,0,32,true)}}
+
+return{sprite,icon,fx,portal,dir,entry,failures,pending,object,ball,zoneSprite}
 })();
