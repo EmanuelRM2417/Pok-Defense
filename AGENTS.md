@@ -17,3 +17,5 @@ Actualización: equipos de hasta 10, tres bases al inicio y +1 plaza por oleada 
 Interfaz: catálogo separado de megas, selección de una forma en equipo, evolución ramificada sin pausa y cuenta atrás junto a portales. Audio original sintetizado con ajustes persistentes. Teclas de equipo 1–9 y 0.
 
 El usuario autoriza publicar automáticamente cada actualización en main, tras pruebas y verificación pública. Balls de Hisui y Origen con sprites locales; no inventar estadísticas para una Ball primal separada sin aprobación.
+
+Evolución: pisos 75 s primera de tres etapas, 120 s segunda, 100 s familias de dos etapas, Cosmog 90/135. Conservar ataques y mejoras existentes; solo completar finales sin mejora fuerte. Megas de 10 s con pasivas reforzadas y recargas según potencia, sin efectos de transformación extra. KO enemigo: microefecto limitado, pantalla de resultados con recompensas y opciones de continuar. Publicación automática y verificada.

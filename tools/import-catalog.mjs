@@ -1,3 +1,4 @@
+import {prepareProgression} from "../site/progression.mjs";
 import fs from 'node:fs/promises';
 function parseCSV(s){let rows=[],r=[],v="",q=false;for(let i=0;i<s.length;i++){const x=s[i];if(q){if(x==='"'&&s[i+1]==='"'){v+='"';i++}else if(x==='"')q=false;else v+=x}else if(x==='"')q=true;else if(x===','){r.push(v);v=""}else if(x==='\n'){r.push(v.replace(/\r$/,""));rows.push(r);r=[];v=""}else v+=x}if(v||r.length){r.push(v.replace(/\r$/,""));rows.push(r)}const h=rows.shift();return rows.filter(r=>r.length===h.length).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])))}
 function buildCatalog(curated,tables,overrides={}){
@@ -60,7 +61,7 @@ function buildCatalog(curated,tables,overrides={}){
  for(const [id,d] of Object.entries(all)){if(c.enemies[id]||d.staticForm)continue;const tank=d.role==="Tanque",support=d.role==="Support";c.enemies[id]={id,name:d.name,dex:d.dex,spriteDex:d.spriteDex,types:d.types,hp:Math.round(d.hp*.48),speed:tank?.45:support?.73:Math.max(.52,Math.min(1.35,1.3-d.interval*.22)),damage:Math.max(12,Math.round(d.damage*.5)),range:d.category==="interceptor"?Math.min(2,d.range):support?2.5:Math.min(3.6,d.range),behavior:support?"support":tank?"intercept":d.role==="Daño único"?"attack":"advance",specials:support?["tailwind"]:d.role==="Control"?["seed"]:d.legend?["brave","seed"]:[],boss:d.legend&&!d.next}}
  for(const [section,items] of Object.entries(overrides)){if(!Object.hasOwn(c,section))throw Error("Categoría desconocida");if(section==="settings"){Object.assign(c.settings,items);continue}for(const [id,patch] of Object.entries(items)){if(!Object.hasOwn(c[section],id))throw Error("ID de balance no encontrado "+id);Object.assign(c[section][id],patch)}}
  for(const [r,ids] of Object.entries(regions))if(ids.some(id=>!all[id]))throw Error("Región incompleta "+r);
- return c
+ return prepareProgression(c)
 }
 const source='https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/';
 const names=['pokemon_species','pokemon','pokemon_types','pokemon_stats','pokemon_species_names','pokemon_forms'];
