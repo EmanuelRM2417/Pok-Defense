@@ -1,10 +1,9 @@
 name: Publicar juego
 on:
   workflow_dispatch:
-  # An explicit release-request commit can initiate a single requested publication.
   push:
     branches: [main]
-    paths: ['release-request.json']
+    paths: ['site/**', 'tools/**', 'tests/**', 'balance-overrides.json', 'release-request.json', '.github/workflows/publish.yml']
 permissions:
   contents: read
   pages: write
@@ -23,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check site/app.mjs && node --check site/graphics.mjs && node tests/engine.test.mjs
+      - run: node --check site/app.mjs && node --check site/graphics.mjs && node --check site/ball-art.mjs && node tests/engine.test.mjs && node tests/ball-art.test.mjs
       - name: Importar catálogo y preparar distribución
         run: node tools/import-catalog.mjs
       - name: Verificar distribución

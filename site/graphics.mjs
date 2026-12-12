@@ -1,3 +1,4 @@
+import {ballIcon as localBallIcon} from "./ball-art.mjs";
 export const art=(function graphics(){
 const root="https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/";
 const fallbackRoot="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
@@ -61,8 +62,8 @@ function drawAsset(c,folder,file,x,y,age,dirIndex,size,loop=false){
  c.save();c.imageSmoothingEnabled=false;c.translate(Math.round(x),Math.round(y));c.rotate(rotation);if(flip)c.scale(-1,1);c.drawImage(img,f*w,row*h,w,h,-dw/2,-dh/2,dw,dh);c.restore();return true
 }
 function object(c,file,x,y,age,size){return drawAsset(c,"Object",file,x,y,age,0,size,true)}
-const ballFiles={"poke":"poke-ball","heal":"heal-ball","dusk":"dusk-ball","master":"master-ball","quick":"quick-ball","heavy":"heavy-ball","friend":"friend-ball","fast":"fast-ball","great":"great-ball","ultra":"ultra-ball","safari":"safari-ball","level":"level-ball","lure":"lure-ball","moon":"moon-ball","love":"love-ball","sport":"sport-ball","timer":"timer-ball","nest":"nest-ball","net":"net-ball","dive":"dive-ball","luxury":"luxury-ball","premier":"premier-ball","repeat":"repeat-ball","cherish":"cherish-ball","park":"park-ball","dream":"dream-ball","beast":"beast-ball","strange":"strange-ball","hisui-poke":"hisui-poke-ball","hisui-great":"hisui-great-ball","hisui-ultra":"hisui-ultra-ball","hisui-heavy":"hisui-heavy-ball","leaden":"leaden-ball","gigaton":"gigaton-ball","feather":"feather-ball","wing":"wing-ball","jet":"jet-ball","origin":"origin-ball","gs":"gs-ball"};
-function ball(c,id,x,y){const img=loadImage("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/"+(ballFiles[id]||"poke-ball")+".png");if(!ready(img))return false;c.imageSmoothingEnabled=false;c.drawImage(img,Math.round(x-18),Math.round(y-18),36,36);return true}
+
+function ball(c,id,x,y){const img=loadImage(localBallIcon(id));if(!ready(img))return false;c.imageSmoothingEnabled=false;c.drawImage(img,Math.round(x-20),Math.round(y-10),40,40);return true}
 function pmdFx(c,e,tile){
  const m=moveFx[e.move]||typeFx[e.type]||typeFx.normal,x=(e.x+.5)*tile,y=(e.y+.5)*tile,tx=(e.x2+.5)*tile,ty=(e.y2+.5)*tile;
  const age=Math.max(0,Math.min(.999,1-e.ttl/(e.duration||.55))),k=Math.min(1,age*1.7),direction=dir(tx-x,ty-y);
@@ -71,7 +72,7 @@ function pmdFx(c,e,tile){
 }
 function zoneSprite(c,z,tile,time){const x=(z.x+.5)*tile,y=(z.y+.5)*tile,asset=z.kind==="burn"?"Blast_Burn.None.png":z.kind==="poison"?"Acid_Purple.None.png":z.kind==="drain"?"Absorb.None.png":(typeFx[z.type]||typeFx.normal)[1];const count=Math.max(3,Math.ceil(z.radius*5));for(let i=0;i<count;i++){let a=i*Math.PI*2/count,r=z.radius*tile*.6;drawAsset(c,"Particle",asset,x+Math.cos(a)*r,y+Math.sin(a)*r,(time*.7+i*.19)%1,0,32,true)}}
 
-function ballIcon(id){return 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/'+(ballFiles[id]||'poke-ball')+'.png'}
+function ballIcon(id){return localBallIcon(id)}
 function megaHalo(c,x,y,time,tile){const r=tile*.39+Math.sin(time*4)*tile*.025;c.save();c.imageSmoothingEnabled=false;for(let i=0;i<36;i++){const a=i*Math.PI/18;const px=Math.round((x+Math.cos(a)*r)/2)*2,py=Math.round((y+tile*.14+Math.sin(a)*r*.52)/2)*2;c.fillStyle="#a47ee74c";c.fillRect(px-3,py-3,6,6);c.fillStyle=i%3===0?"#fff1ff":"#d8b9ff";c.fillRect(px-1,py-1,3,3)}c.restore()}
 return{sprite,icon,fx,portal,dir,entry,failures,pending,object,ball,ballIcon,zoneSprite,megaHalo}
 })();
