@@ -6,6 +6,6 @@ if(!Object.hasOwn(allowed,section)||!allowed[section].includes(field))throw Erro
 const t=section==='settings'?cfg.settings:(Object.hasOwn(cfg[section],id)?cfg[section][id]:null);const n=Number(raw);
 if(!t||typeof t[field]!=='number'||!raw?.trim()||!Number.isFinite(n)||n<0||n>100000||(['hp','range','interval','cd','evo','speed','waveSeconds','cityHP','respawn','maxTeam','storyWaves','maxEnemies','maxCities','difficultyCap','gachaCost','fieldHp'].includes(field)&&n<=0))throw Error('Valor o ID no válido');
 if(section==='settings'&&['maxTeam','storyWaves','maxEnemies','maxCities','gachaCost'].includes(field)&&!Number.isInteger(n))throw Error('Se requiere entero');
-if(section==='settings'&&((field==='maxTeam'&&n>6)||(field==='maxEnemies'&&n>150)||(field==='maxCities'&&n>8)||(field==='storyWaves'&&n>100)))throw Error('Supera límite de seguridad');
+if(section==='settings'&&((field==='maxTeam'&&n>10)||(field==='maxEnemies'&&n>150)||(field==='maxCities'&&n>8)||(field==='storyWaves'&&n>100)))throw Error('Supera límite de seguridad');
 if(section==='settings'){(o.settings||={})[field]=n}else{((o[section]||={})[id]||={})[field]=n}
 fs.writeFileSync(file,JSON.stringify(o,null,2)+'\n');console.log('Balance actualizado:',section,id,field,n);
