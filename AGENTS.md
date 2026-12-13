@@ -33,3 +33,5 @@ Balls especiales: ventaja principal desde 0, una penalización como máximo, cin
 Feedback: daño real y multiplicador de tipo visible en aliados y enemigos; cinco estilos de impacto. Aliados 12% mayores, aro azul sin súper, verde con súper, pulso lento al elegir evolución y rápido con mega lista (prioridad mega). Enemigos aro rojo fijo; movimiento reducido usa marcadores estáticos. Máximo 36 impactos simultáneos.
 
 Encuentros: campaña ponderada por rareza de la región del rival, infinito usa catálogo completo de especies y formas, evita repetición reciente. Hordas mantienen todos los portales. Enemigos miran en dirección del camino y durante ataques al objetivo. Los sprites sin animaciones originales usan reposo y desplazamiento/impacto procedural; no usar ataque como fallback de marcha.
+
+Interfaz sin scroll: inicio separado de campaña, entrenador y audio. Paginación de catálogos y fichas; rueda únicamente para zoom de mapa. Mantener navegación por botones y evitar ocultar funciones al limitar la pantalla.
