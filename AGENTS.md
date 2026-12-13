@@ -45,3 +45,5 @@ Equipo: diez espacios visibles en cuadrícula 2×5, sin paginación; selección 
 Viajes regionales: iniciar en región elegida, avanzar por sus entrenadores, completar visitadas antes de abrir nuevos destinos. Revisitables. Invocación limitada a región actual, colección conserva lo adquirido; Pokédex global. Hisui se agrupa con Sinnoh; Ultraespacio final tras nueve regiones. Portada: una ilustración panorámica completa sin collage.
 
 Dificultad de campaña: escala, cantidad de oleadas, densidad, velocidad y pesos de rareza dependen del orden de primera visita y posición del entrenador dentro de su región. Repetir un entrenador conserva su dificultad original de viaje. No usar escala global fija por generación.
+
+Viajes: recibir gratuitamente los tres iniciales de cada región visitada, añadidos a la colección sin modificar equipo ni fichas. Recompensa visual al primer viaje, sin duplicados. Migrar guardados anteriores para completar iniciales de regiones ya visitadas; Ultraespacio no tiene trío inicial.
