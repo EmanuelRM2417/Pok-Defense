@@ -33,10 +33,10 @@ class Game{
  deploymentLimit(){return this.mode==="tutorial"?this.team.length:Math.min(this.team.length,3+Math.max(0,this.wave-1))}
  resting(){return this.status==="running"&&this.wave>0&&Number.isFinite(this.nextWave)&&!this.queue.length&&!this.enemies.length}
  advanceWave(){if(!this.resting())return 0;const saved=Math.max(0,this.nextWave-this.time);for(const u of this.units)if(!u.ko&&this.c.mons[u.id].next?.length)u.age+=saved*2;this.launch();return saved}
- globalAura(){const signature=this.units.map(u=>u.id+":"+!!u.ko).join("|");if(this.auraCache?.signature!==signature){const old=this.auraCache?.value.hp||1,value=teamAura(this.c,this.units);this.auraCache={signature,value};if(old!==value.hp)for(const u of this.units)if(!u.ko&&u.hp>0)u.hp*=value.hp/old}return this.auraCache.value}
+ globalAura(){const signature=this.units.map(u=>u.id+":"+!!u.ko).join("|");if(this.auraCache?.signature!==signature){const prior=this.auraCache?.value,value=teamAura(this.c,this.units);this.auraCache={signature,value};for(const u of this.units){if(u.ko||u.hp<=0)continue;if(prior?.hp&&prior.hp!==value.hp)u.hp*=value.hp/prior.hp;if(prior?.cd&&prior.cd!==value.cd)u.superLeft*=prior.cd/value.cd}}return this.auraCache.value}
  evoTime(u){return (this.c.mons[u.id].evo||0)*this.ball(u).evo*this.trainerBoost.evo/this.globalAura().evo}
  superTime(u){return this.c.skills[u.super].cd*this.ball(u).cd*this.trainerBoost.cd/this.globalAura().cd}
- impact(v,amount,type,ally=false){if(!(amount>0))return;v.hurtAt=this.time;v.hurtType=type;if(amount<3||this.impactFx.length>=36||this.time-(v.impactAt??-1)<.12)return;v.impactAt=this.time;this.impactFx.push({x:v.x,y:v.y,at:this.time,uid:v.uid,type,ally,amount})}
+ impact(v,amount,type,ally=false){if(!(amount>0))return;if(amount<3)return;v.hurtAt=this.time;v.hurtType=type;if(this.impactFx.length>=36||this.time-(v.impactAt??-1)<.12)return;v.impactAt=this.time;this.impactFx.push({x:v.x,y:v.y,at:this.time,uid:v.uid,type,ally,amount})}
  activePassives(){return this.units.filter(v=>!v.ko&&v.megaUntil>this.time&&v.megaForm?.passive).map(v=>({u:v,...v.megaForm.passive}))}
  passiveMultiplier(u,kind){return this.activePassives().filter(p=>p.kind===kind&&distance(p.u,u)<=p.radius).reduce((n,p)=>kind==="received"?Math.min(n,p.value):Math.max(n,p.value),1)}
 
