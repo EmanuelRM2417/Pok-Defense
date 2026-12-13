@@ -5,6 +5,7 @@ if(!/^[a-f0-9]{40}$/.test(sha||''))throw Error('SHA de publicación inválido');
 const dir=path.join('dist','releases',sha);
 await fs.mkdir(dir,{recursive:true});
 for(const file of (await fs.readdir('dist')).filter(file=>/\.(mjs|css|json)$/.test(file)&&file!=='version.json'))await fs.copyFile(path.join('dist',file),path.join(dir,file));
+await fs.cp('dist/trainers',path.join(dir,'trainers'),{recursive:true});
 const indexPath=path.join('dist','index.html');
 let html=await fs.readFile(indexPath,'utf8');
 html=html.replace('href="style.css"','href="releases/'+sha+'/style.css"').replace('src="app.mjs"','src="releases/'+sha+'/app.mjs"').replace('· DESARROLLO','· VERSIÓN '+sha.slice(0,8));

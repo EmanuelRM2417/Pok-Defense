@@ -24,7 +24,7 @@ jobs:
           node-version: '22'
       - run: node --check site/app.mjs && node --check site/graphics.mjs && node --check site/audio.mjs && node --check site/trainer-art.mjs && node tests/trainer-art.test.mjs && node --check site/ball-art.mjs && node --check site/arena-art.mjs && node --check site/progression.mjs && node --check site/economy.mjs && node --check site/endless.mjs && node --check site/encounters.mjs && node --check site/damage-fx.mjs && node --check site/legendary.mjs && node tests/economy.test.mjs && node tests/engine.test.mjs && node tests/ball-art.test.mjs
       - name: Importar catálogo y preparar distribución
-        run: node tools/import-catalog.mjs
+        run: node tools/import-catalog.mjs && node tools/import-trainers.mjs
       - name: Verificar distribución
         run: BALANCE_PATH=dist/balance.json node tests/engine.test.mjs
       - name: Versionar archivos de la publicación
