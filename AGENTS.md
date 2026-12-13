@@ -41,3 +41,5 @@ Menú principal de cinco destinos (Inicio, Jugar, Equipo, Colección, Ajustes). 
 Nombre visible: Pokémon Defender. Conservar ruta de Pages y claves de guardado existentes. Usar fondos rasterizados y arte de personajes con fuentes registradas; no paisajes SVG procedurales. Menú inicial centrado en arte y dos acciones de juego, cinco destinos principales y sin scroll.
 
 Equipo: diez espacios visibles en cuadrícula 2×5, sin paginación; selección abre configuración individual, cambios persistentes; vacíos abren colección. No mostrar selects en la vista general.
+
+Viajes regionales: iniciar en región elegida, avanzar por sus entrenadores, completar visitadas antes de abrir nuevos destinos. Revisitables. Invocación limitada a región actual, colección conserva lo adquirido; Pokédex global. Hisui se agrupa con Sinnoh; Ultraespacio final tras nueve regiones. Portada: una ilustración panorámica completa sin collage.
