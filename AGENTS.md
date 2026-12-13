@@ -1,4 +1,4 @@
-# Dirección de diseño — PokeDefense
+# Dirección de diseño — Pokémon Defender
 
 Fuente de verdad: decisiones del usuario. PvE, coleccionable. Objetivo: todos los Pokémon jugables, no solo importados. Poké Balls como posiciones con modificadores; base (Control, Daño único, Daño explosivo, Support), interceptores (Tanque, Daño a distancia, Daño cuerpo a cuerpo), híbridos (cambia el ataque básico en base/camino). El jugador elige base y posición de camino. No hay combos elementales. Tabla oficial de 18 tipos con inmunidades convertidas a ×0.5, acumulación multiplicativa. Superataques configurables, activación manual, evoluciones ramificadas y megas manuales; todos los tiempos en segundos de combate, no en oleadas. Evoluciones lineales por tiempo y cambios mecánicos del básico. Legendario máximo 1 por equipo y buff global. Enemigos tienen objetivos, superataques y entrenador con bonificador (Rojo +20% PS, Cynthia +25% daño, Misty robo 20%). Infinito: dificultad con techo y expansión de rutas, ramificaciones, ciudades y portales Hoopa. Sin mejoras de nivel permanentes; evolución durante partida. Región inicial: tres iniciales distintos en rol y uno sin evolución de poder intermedio. Gacha y misiones gratuitas. Arte objetivo: pixel art tipo Mundo Misterioso (referencias PokeSurvivor, PokeVersus, PokeIsaac). PMD SpriteCollab y PokeAPI como fuentes a evaluar; verificar derechos y atribución antes de incorporar.
 
@@ -37,3 +37,5 @@ Encuentros: campaña ponderada por rareza de la región del rival, infinito usa 
 Interfaz sin scroll: inicio separado de campaña, entrenador y audio. Paginación de catálogos y fichas; rueda únicamente para zoom de mapa. Mantener navegación por botones y evitar ocultar funciones al limitar la pantalla.
 
 Menú principal de cinco destinos (Inicio, Jugar, Equipo, Colección, Ajustes). Submenús contextuales; sin desplazamiento. Fondos vectoriales locales, botones con relieve y texto breve. No eliminar funciones ni introducir scroll.
+
+Nombre visible: Pokémon Defender. Conservar ruta de Pages y claves de guardado existentes. Usar fondos rasterizados y arte de personajes con fuentes registradas; no paisajes SVG procedurales. Menú inicial centrado en arte y dos acciones de juego, cinco destinos principales y sin scroll.

@@ -1,4 +1,4 @@
-# PokéDefense
+# Pokémon Defender
 Tower Defense PvE no oficial. HTML, CSS, módulos JS y Canvas 2D. Publicación automática de cambios del juego en main, con pruebas previas y verificación pública.
 
 ## Publicar
