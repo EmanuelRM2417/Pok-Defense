@@ -35,3 +35,5 @@ Feedback: daño real y multiplicador de tipo visible en aliados y enemigos; cinc
 Encuentros: campaña ponderada por rareza de la región del rival, infinito usa catálogo completo de especies y formas, evita repetición reciente. Hordas mantienen todos los portales. Enemigos miran en dirección del camino y durante ataques al objetivo. Los sprites sin animaciones originales usan reposo y desplazamiento/impacto procedural; no usar ataque como fallback de marcha.
 
 Interfaz sin scroll: inicio separado de campaña, entrenador y audio. Paginación de catálogos y fichas; rueda únicamente para zoom de mapa. Mantener navegación por botones y evitar ocultar funciones al limitar la pantalla.
+
+Menú principal de cinco destinos (Inicio, Jugar, Equipo, Colección, Ajustes). Submenús contextuales; sin desplazamiento. Fondos vectoriales locales, botones con relieve y texto breve. No eliminar funciones ni introducir scroll.
