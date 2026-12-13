@@ -31,3 +31,5 @@ Audio: volumen general, música y efectos independientes, persistentes, con limi
 Balls especiales: ventaja principal desde 0, una penalización como máximo, cinco ventajas extra distintas acumulativas cada 10 niveles, 20–4000 ₽ por mejora. Poké Ball normal neutra. Infinito con tronco y ramales, una ciudad hasta oleada 50, hordas escalables desde todos los portales. Pasivas legendarias globales y efectos de ataque/impacto limitados.
 
 Feedback: daño real y multiplicador de tipo visible en aliados y enemigos; cinco estilos de impacto. Aliados 12% mayores, aro azul sin súper, verde con súper, pulso lento al elegir evolución y rápido con mega lista (prioridad mega). Enemigos aro rojo fijo; movimiento reducido usa marcadores estáticos. Máximo 36 impactos simultáneos.
+
+Encuentros: campaña ponderada por rareza de la región del rival, infinito usa catálogo completo de especies y formas, evita repetición reciente. Hordas mantienen todos los portales. Enemigos miran en dirección del camino y durante ataques al objetivo. Los sprites sin animaciones originales usan reposo y desplazamiento/impacto procedural; no usar ataque como fallback de marcha.
