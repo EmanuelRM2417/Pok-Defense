@@ -47,3 +47,5 @@ Viajes regionales: iniciar en región elegida, avanzar por sus entrenadores, com
 Dificultad de campaña: escala, cantidad de oleadas, densidad, velocidad y pesos de rareza dependen del orden de primera visita y posición del entrenador dentro de su región. Repetir un entrenador conserva su dificultad original de viaje. No usar escala global fija por generación.
 
 Viajes: recibir gratuitamente los tres iniciales de cada región visitada, añadidos a la colección sin modificar equipo ni fichas. Recompensa visual al primer viaje, sin duplicados. Migrar guardados anteriores para completar iniciales de regiones ya visitadas; Ultraespacio no tiene trío inicial.
+
+Avisos de evolución y mega: 3,2 segundos por transición de disponibilidad; no repetir mientras sigue lista. Aros y controles permanecen. Pokédolares ganados durante combate x2 (KO 2/20/50/100/200; recompensa de entrenador infinito 1.000). Saldo inicial 200 y precios sin cambios. Tienda paginada de dos fichas, controles visibles sin scroll. Mega con aura local y anillo de duración, sin alterar daño ni duración por los efectos visuales.

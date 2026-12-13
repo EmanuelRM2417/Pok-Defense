@@ -1,5 +1,5 @@
-export const START_CASH=200,BALL_PRICE=200,MAX_BALL_LEVEL=50;
-export const MASTERY_THRESHOLDS=[500,1500,5000,20000,100000],RARITY_CASH={comun:1,pocoComun:10,raro:25,epico:50,legendario:100};
+export const START_CASH=200,BALL_PRICE=200,MAX_BALL_LEVEL=50,RAID_CASH=1000;
+export const MASTERY_THRESHOLDS=[500,1500,5000,20000,100000],RARITY_CASH={comun:2,pocoComun:20,raro:50,epico:100,legendario:200};
 const neutral={hp:1,damage:1,range:1,interval:1,cd:1,evo:1,heal:1,control:1,reward:1,regen:0,ramp:0};
 const secondary={poke:"hp",heal:"hp",dusk:"interval",master:"damage",quick:"range",heavy:"regen",friend:"hp",fast:"damage",great:"range",ultra:"hp",safari:"damage",level:"hp",lure:"damage",moon:"heal",love:"hp",sport:"damage",timer:"range",nest:"regen",net:"range",dive:"hp",luxury:"damage",premier:"interval",repeat:"range",cherish:"damage",park:"hp",dream:"range",beast:"interval",strange:"damage","hisui-poke":"damage","hisui-great":"range","hisui-ultra":"hp","hisui-heavy":"regen",leaden:"heal",gigaton:"regen",feather:"interval",wing:"damage",jet:"interval",origin:"hp",gs:"control"};
 const reductions=new Set(["interval","cd","evo"]);
