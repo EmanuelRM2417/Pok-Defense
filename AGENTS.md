@@ -43,3 +43,5 @@ Nombre visible: Pokémon Defender. Conservar ruta de Pages y claves de guardado 
 Equipo: diez espacios visibles en cuadrícula 2×5, sin paginación; selección abre configuración individual, cambios persistentes; vacíos abren colección. No mostrar selects en la vista general.
 
 Viajes regionales: iniciar en región elegida, avanzar por sus entrenadores, completar visitadas antes de abrir nuevos destinos. Revisitables. Invocación limitada a región actual, colección conserva lo adquirido; Pokédex global. Hisui se agrupa con Sinnoh; Ultraespacio final tras nueve regiones. Portada: una ilustración panorámica completa sin collage.
+
+Dificultad de campaña: escala, cantidad de oleadas, densidad, velocidad y pesos de rareza dependen del orden de primera visita y posición del entrenador dentro de su región. Repetir un entrenador conserva su dificultad original de viaje. No usar escala global fija por generación.

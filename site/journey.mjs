@@ -11,3 +11,6 @@ export function nextStage(c,s,r=s.currentRegion){return stages(c,r).find(id=>!s.
 export function monRegion(c,id){const d=c.mons[id];if(!d)return null;if(id==="hoopa"||id.startsWith("hoopa-"))return "Kalos";const r=encounterRegion({...d,id});return r==="Hisui"?"Sinnoh":r}
 export function summonPool(c,s){return c.pool.filter(id=>monRegion(c,id)===s.currentRegion)}
 export function collectionPool(c,s){return [...new Set([...s.owned,...c.pool.filter(id=>s.visited.includes(monRegion(c,id)))])]}
+
+// Difficulty is tied to first-visit order, never National Dex or authored campaign position.
+export function campaignDifficulty(c,s,id){const r=c.trainers[id]?.region,list=stages(c,r),i=Math.max(0,list.indexOf(id)),order=r==="Ultraespacio"?regions(c).length:Math.max(0,(s.visited||[s.region]).indexOf(r)),local=list.length>1?i/(list.length-1):1,rank=order+local;return {region:order+1,stage:i+1,total:list.length,rank,scale:.70+.115*order+.095*local,waves:10+order+Math.floor(local*2),extra:Math.floor(order*.75+local*2),speed:1+order*.015+local*.015,rarityWaveBonus:Math.floor(order*2+local*2)}}
