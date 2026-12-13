@@ -39,3 +39,5 @@ Interfaz sin scroll: inicio separado de campaña, entrenador y audio. Paginació
 Menú principal de cinco destinos (Inicio, Jugar, Equipo, Colección, Ajustes). Submenús contextuales; sin desplazamiento. Fondos vectoriales locales, botones con relieve y texto breve. No eliminar funciones ni introducir scroll.
 
 Nombre visible: Pokémon Defender. Conservar ruta de Pages y claves de guardado existentes. Usar fondos rasterizados y arte de personajes con fuentes registradas; no paisajes SVG procedurales. Menú inicial centrado en arte y dos acciones de juego, cinco destinos principales y sin scroll.
+
+Equipo: diez espacios visibles en cuadrícula 2×5, sin paginación; selección abre configuración individual, cambios persistentes; vacíos abren colección. No mostrar selects en la vista general.
